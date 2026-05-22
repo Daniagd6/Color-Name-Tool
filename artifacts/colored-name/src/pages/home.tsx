@@ -64,7 +64,7 @@ export default function Home() {
   const [text, setText] = useState("Your Name");
   const [tier, setTier] = useState<1 | 2 | 3>(1);
   const [selectedColorId, setSelectedColorId] = useState("lightgreen");
-  const [useDiscount, setUseDiscount] = useState(false);
+  const [pricing, setPricing] = useState<"regular" | "discount" | "1plus1">("regular");
 
   const displayText = text || "Your Name";
   const allColors = [...TIER1_COLORS, ...TIER2_COLORS];
@@ -163,48 +163,59 @@ export default function Home() {
                   ))}
                 </div>
                 {/* Price display */}
-                <div className="mt-2 flex items-center justify-center gap-2 py-2 px-3 rounded-md border border-border bg-primary/5">
-                  {useDiscount ? (
-                    <>
+                <div className="mt-2 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-md border border-border bg-primary/5">
+                  {pricing === "regular" && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-base font-bold text-primary">6€</span>
+                      <span className="text-muted-foreground text-xs">/</span>
+                      <span className="text-base font-bold text-primary">7$</span>
+                    </div>
+                  )}
+                  {pricing === "discount" && (
+                    <div className="flex items-center gap-2">
                       <span className="text-xs line-through text-muted-foreground">6€ / 7$</span>
                       <span className="text-base font-bold text-primary">4.80€</span>
                       <span className="text-muted-foreground text-xs">/</span>
                       <span className="text-base font-bold text-primary">5.60$</span>
                       <span className="text-xs font-semibold text-green-400 ml-1">-20%</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="text-base font-bold text-primary">6€</span>
-                      <span className="text-muted-foreground text-xs">/</span>
-                      <span className="text-base font-bold text-primary">7$</span>
-                    </>
+                    </div>
+                  )}
+                  {pricing === "1plus1" && (
+                    <div className="flex flex-col items-center gap-0.5">
+                      <div className="flex items-center gap-1">
+                        <span className="text-base font-bold text-primary">9€</span>
+                        <span className="text-muted-foreground text-xs">/</span>
+                        <span className="text-base font-bold text-primary">10.50$</span>
+                      </div>
+                      <span className="text-xs text-muted-foreground">1st full + 2nd at <span className="text-green-400 font-semibold">50% off</span></span>
+                    </div>
                   )}
                 </div>
 
                 {/* Pricing options */}
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    onClick={() => setUseDiscount(false)}
-                    className={cn(
-                      "py-2 text-xs font-semibold rounded-md border transition-colors",
-                      !useDiscount
-                        ? "bg-primary border-primary text-primary-foreground"
-                        : "border-border text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    Regular
-                  </button>
-                  <button
-                    onClick={() => setUseDiscount(true)}
-                    className={cn(
-                      "py-2 text-xs font-semibold rounded-md border transition-colors",
-                      useDiscount
-                        ? "bg-green-600 border-green-600 text-white"
-                        : "border-border text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    Use Discount
-                  </button>
+                <div className="grid grid-cols-3 gap-1">
+                  {(["regular", "discount", "1plus1"] as const).map((opt) => {
+                    const labels = { regular: "Regular", discount: "Discount", "1plus1": "1+1" };
+                    const activeClass = {
+                      regular: "bg-primary border-primary text-primary-foreground",
+                      discount: "bg-green-600 border-green-600 text-white",
+                      "1plus1": "bg-blue-600 border-blue-600 text-white",
+                    };
+                    return (
+                      <button
+                        key={opt}
+                        onClick={() => setPricing(opt)}
+                        className={cn(
+                          "py-2 text-xs font-semibold rounded-md border transition-colors",
+                          pricing === opt
+                            ? activeClass[opt]
+                            : "border-border text-muted-foreground hover:text-foreground"
+                        )}
+                      >
+                        {labels[opt]}
+                      </button>
+                    );
+                  })}
                 </div>
               </>
             )}
