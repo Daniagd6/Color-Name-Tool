@@ -187,7 +187,7 @@ export default function Home() {
           <div
             ref={displayRef}
             data-testid="display-name"
-            className="px-16 py-12 rounded-lg flex items-center justify-center"
+            className="px-16 py-12 rounded-lg flex flex-col items-center justify-center"
           >
             <h1
               className="leading-tight font-black break-all text-center"
@@ -195,6 +195,12 @@ export default function Home() {
             >
               {displayText}
             </h1>
+            <p
+              className="mt-3 text-sm font-mono tracking-widest text-center uppercase"
+              style={{ color: activeColor.color, opacity: 0.7 }}
+            >
+              {activeColor.color}
+            </p>
           </div>
         </main>
       </div>
