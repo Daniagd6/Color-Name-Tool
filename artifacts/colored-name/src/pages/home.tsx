@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils";
 
 const TIER1_COLORS = [
   { id: "lightgreen", label: "Light Green", color: "#9fff99" },
-  { id: "crimson",    label: "Crimson",     color: "#dc143c" },
-  { id: "emerald",    label: "Emerald",     color: "#50c878" },
-  { id: "sapphire",   label: "Sapphire",    color: "#0f52ba" },
+  { id: "lightorange", label: "Light Orange", color: "#FF9966" },
+  { id: "lightpink",   label: "Light Pink",   color: "#ff83ff" },
+  { id: "lightblue",   label: "Light Blue",   color: "#99ccff" },
 ];
 
 const TIER2_COLORS = [
