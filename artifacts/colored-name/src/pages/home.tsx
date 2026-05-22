@@ -12,12 +12,28 @@ type ColorStyle = {
 };
 
 const RAINBOW = ["#ef4444","#f97316","#eab308","#22c55e","#3b82f6","#a855f7","#ec4899"];
-const FONTS = [
-  { id: "inter",    label: "Inter",           value: "Inter, sans-serif" },
-  { id: "playfair", label: "Playfair Display", value: "'Playfair Display', serif" },
-  { id: "mono",     label: "Space Mono",       value: "'Space Mono', monospace" },
-  { id: "syne",     label: "Syne",             value: "Syne, sans-serif" },
-];
+const FONT_TIERS = {
+  1: [
+    { id: "inter",      label: "Inter",       value: "Inter, sans-serif" },
+    { id: "poppins",    label: "Poppins",     value: "Poppins, sans-serif" },
+    { id: "montserrat", label: "Montserrat",  value: "Montserrat, sans-serif" },
+    { id: "raleway",    label: "Raleway",     value: "Raleway, sans-serif" },
+  ],
+  2: [
+    { id: "playfair",   label: "Playfair",    value: "'Playfair Display', serif" },
+    { id: "syne",       label: "Syne",        value: "Syne, sans-serif" },
+    { id: "josefin",    label: "Josefin",     value: "'Josefin Sans', sans-serif" },
+    { id: "cormorant",  label: "Cormorant",   value: "'Cormorant Garamond', serif" },
+  ],
+  3: [
+    { id: "bebas",      label: "Bebas Neue",  value: "'Bebas Neue', cursive" },
+    { id: "mono",       label: "Space Mono",  value: "'Space Mono', monospace" },
+    { id: "cinzel",     label: "Cinzel",      value: "Cinzel, serif" },
+    { id: "marker",     label: "Permanent",   value: "'Permanent Marker', cursive" },
+  ],
+} as const;
+
+const ALL_FONTS = [...FONT_TIERS[1], ...FONT_TIERS[2], ...FONT_TIERS[3]];
 
 function randomHex() {
   return "#" + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, "0");
@@ -43,10 +59,11 @@ export default function Home() {
   const [styleId, setStyleId] = useState("gold");
   const [fontSize, setFontSize] = useState(96);
   const [fontId, setFontId] = useState("inter");
+  const [fontTier, setFontTier] = useState<1 | 2 | 3>(1);
   const [solidColor, setSolidColor] = useState("#d4af37");
   const [randomColors, setRandomColors] = useState<string[]>([]);
 
-  const font = FONTS.find(f => f.id === fontId)!;
+  const font = ALL_FONTS.find(f => f.id === fontId) ?? ALL_FONTS[0];;
 
   const shuffle = useCallback(() => {
     setRandomColors(Array.from({ length: 60 }, randomHex));
@@ -193,10 +210,29 @@ export default function Home() {
           </div>
 
           {/* Font */}
-          <div className="p-6 border-b border-border space-y-2">
+          <div className="p-6 border-b border-border space-y-3">
             <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Font</label>
+            {/* Tier tabs */}
+            <div className="flex gap-1">
+              {([1, 2, 3] as const).map(t => (
+                <button
+                  key={t}
+                  onClick={() => setFontTier(t)}
+                  data-testid={`button-tier-${t}`}
+                  className={cn(
+                    "flex-1 py-1.5 text-xs font-semibold rounded-md border transition-colors",
+                    fontTier === t
+                      ? "bg-primary border-primary text-primary-foreground"
+                      : "border-border text-muted-foreground hover:text-foreground hover:border-border/80"
+                  )}
+                >
+                  Tier {t}
+                </button>
+              ))}
+            </div>
+            {/* Fonts for active tier */}
             <div className="grid grid-cols-2 gap-2">
-              {FONTS.map(f => (
+              {FONT_TIERS[fontTier].map(f => (
                 <button
                   key={f.id}
                   onClick={() => setFontId(f.id)}
