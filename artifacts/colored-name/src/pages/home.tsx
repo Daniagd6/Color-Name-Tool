@@ -3,7 +3,6 @@ import { Download, Shuffle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { toPng } from "html-to-image";
-import logoImg from "@assets/image_1779492598501.png";
 
 type ColorStyle = {
   id: string;
@@ -155,7 +154,18 @@ export default function Home() {
       {/* Header */}
       <header className="border-b border-border px-8 py-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <img src={logoImg} alt="logo" className="w-7 h-7 rounded-md" />
+          <div className="w-7 h-7 rounded-md flex items-center justify-center shrink-0"
+            style={{
+              background: "linear-gradient(135deg, #ffe066 0%, #d4af37 35%, #fff7a1 55%, #b8860b 75%, #ffd700 100%)",
+              boxShadow: "0 0 10px 2px rgba(212,175,55,0.5), inset 0 1px 1px rgba(255,255,255,0.6)"
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 11 L8 3 L13 11" stroke="#3d2800" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M5 8.5 H11" stroke="#3d2800" strokeWidth="1.5" strokeLinecap="round"/>
+              <circle cx="8" cy="13" r="1.2" fill="#3d2800"/>
+            </svg>
+          </div>
           <span className="font-semibold text-foreground tracking-tight">Colored Name</span>
         </div>
         <button
