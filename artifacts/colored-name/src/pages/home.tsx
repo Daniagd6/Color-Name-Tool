@@ -3,6 +3,7 @@ import { Download, Shuffle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { toPng } from "html-to-image";
+import logoImg from "@assets/image_1779492598501.png";
 
 type ColorStyle = {
   id: string;
@@ -153,7 +154,10 @@ export default function Home() {
 
       {/* Header */}
       <header className="border-b border-border px-8 py-4 flex items-center justify-between">
-        <span className="font-semibold text-foreground tracking-tight">Colored Name</span>
+        <div className="flex items-center gap-2">
+          <img src={logoImg} alt="logo" className="w-7 h-7 rounded-md" />
+          <span className="font-semibold text-foreground tracking-tight">Colored Name</span>
+        </div>
         <button
           onClick={handleDownload}
           data-testid="button-download"
