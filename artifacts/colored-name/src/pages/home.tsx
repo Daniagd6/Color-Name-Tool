@@ -217,6 +217,13 @@ export default function Home() {
                     );
                   })}
                 </div>
+
+                {/* Special offer description */}
+                {pricing === "1plus1" && (
+                  <div className="rounded-md border border-blue-600/40 bg-blue-600/10 px-3 py-2.5 text-xs text-blue-200 leading-relaxed">
+                    🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
+                  </div>
+                )}
               </>
             )}
 
