@@ -68,7 +68,72 @@
   .text-shadow-neon {
     text-shadow: 0 0 12px currentColor, 0 0 24px currentColor, 0 0 40px currentColor;
   }
-  .gold-glow {
-    box-shadow: 0 0 0 1px hsl(43 90% 48% / 0.3);
-  }
+}
+
+/* Shiny Pokemon holographic logo */
+.shiny-logo {
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  box-shadow:
+    0 0 8px 1px rgba(180, 120, 255, 0.4),
+    0 0 2px 0px rgba(255,255,255,0.3) inset;
+  animation: holo-rotate 3s linear infinite;
+}
+
+.shiny-logo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 0, 128, 0.35) 15%,
+    rgba(255, 165, 0, 0.35) 28%,
+    rgba(255, 255, 0, 0.35) 40%,
+    rgba(0, 255, 128, 0.35) 52%,
+    rgba(0, 200, 255, 0.35) 64%,
+    rgba(120, 80, 255, 0.35) 76%,
+    rgba(255, 0, 200, 0.35) 88%,
+    transparent 100%
+  );
+  background-size: 200% 200%;
+  animation: holo-shift 2s linear infinite;
+  z-index: 1;
+}
+
+.shiny-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.0) 0%,
+    rgba(255,255,255,0.5) 45%,
+    rgba(255,255,255,0.0) 55%,
+    rgba(255,255,255,0.0) 100%
+  );
+  background-size: 300% 300%;
+  animation: holo-gloss 2s ease-in-out infinite alternate;
+  z-index: 2;
+}
+
+@keyframes holo-shift {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 200% 200%; }
+}
+
+@keyframes holo-gloss {
+  0%   { background-position: 0% 0%; opacity: 0.6; }
+  100% { background-position: 100% 100%; opacity: 1; }
+}
+
+@keyframes holo-rotate {
+  0%   { box-shadow: 0 0 8px 2px rgba(255,0,128,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }
+  17%  { box-shadow: 0 0 8px 2px rgba(255,165,0,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }
+  34%  { box-shadow: 0 0 8px 2px rgba(100,255,100,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }
+  51%  { box-shadow: 0 0 8px 2px rgba(0,200,255,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }
+  68%  { box-shadow: 0 0 8px 2px rgba(120,80,255,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }
+  85%  { box-shadow: 0 0 8px 2px rgba(255,0,200,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }
+  100% { box-shadow: 0 0 8px 2px rgba(255,0,128,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }
 }
