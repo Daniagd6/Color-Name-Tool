@@ -195,7 +195,7 @@ export default function Home() {
                 {/* Pricing options */}
                 <div className="grid grid-cols-3 gap-1">
                   {(["regular", "discount", "1plus1"] as const).map((opt) => {
-                    const labels = { regular: "Regular", discount: "Discount", "1plus1": "1+1" };
+                    const labels = { regular: "Regular", discount: "Discount", "1plus1": "Special offer" };
                     const activeClass = {
                       regular: "bg-primary border-primary text-primary-foreground",
                       discount: "bg-green-600 border-green-600 text-white",
