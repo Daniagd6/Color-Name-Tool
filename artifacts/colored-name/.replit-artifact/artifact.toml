@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Colored Name"
+version = "1.0.0"
+id = "artifacts/colored-name"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25358
+
+[services.development]
+run = "pnpm --filter @workspace/colored-name run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/colored-name", "run", "build" ]
+publicDir = "artifacts/colored-name/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25358"
+BASE_PATH = "/"
