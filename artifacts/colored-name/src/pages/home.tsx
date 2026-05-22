@@ -5,10 +5,21 @@ import { toPng } from "html-to-image";
 import { cn } from "@/lib/utils";
 
 const TIER1_COLORS = [
-  { id: "gold",    label: "Gold",    value: "#f5c518", gradient: "from-yellow-200 via-yellow-500 to-yellow-800" },
-  { id: "crimson", label: "Crimson", value: "#dc143c", gradient: "from-red-300 via-red-600 to-red-900" },
-  { id: "emerald", label: "Emerald", value: "#50c878", gradient: "from-green-200 via-emerald-500 to-green-800" },
-  { id: "sapphire",label: "Sapphire",value: "#0f52ba", gradient: "from-blue-300 via-blue-600 to-blue-900" },
+  { id: "gold",    label: "Gold",    gradient: "from-yellow-200 via-yellow-500 to-yellow-800" },
+  { id: "crimson", label: "Crimson", gradient: "from-red-300 via-red-600 to-red-900" },
+  { id: "emerald", label: "Emerald", gradient: "from-green-200 via-emerald-500 to-green-800" },
+  { id: "sapphire",label: "Sapphire",gradient: "from-blue-300 via-blue-600 to-blue-900" },
+];
+
+const TIER2_COLORS = [
+  { id: "rose",    label: "Rose",    gradient: "from-rose-200 via-rose-500 to-rose-800" },
+  { id: "violet",  label: "Violet",  gradient: "from-violet-300 via-violet-600 to-violet-900" },
+  { id: "amber",   label: "Amber",   gradient: "from-amber-200 via-amber-500 to-amber-800" },
+  { id: "cyan",    label: "Cyan",    gradient: "from-cyan-200 via-cyan-500 to-cyan-800" },
+  { id: "lime",    label: "Lime",    gradient: "from-lime-200 via-lime-500 to-lime-800" },
+  { id: "fuchsia", label: "Fuchsia", gradient: "from-fuchsia-300 via-fuchsia-600 to-fuchsia-900" },
+  { id: "orange",  label: "Orange",  gradient: "from-orange-200 via-orange-500 to-orange-800" },
+  { id: "teal",    label: "Teal",    gradient: "from-teal-200 via-teal-500 to-teal-800" },
 ];
 
 export default function Home() {
@@ -19,7 +30,8 @@ export default function Home() {
   const [selectedColorId, setSelectedColorId] = useState("gold");
 
   const displayText = text || "Your Name";
-  const activeColor = TIER1_COLORS.find(c => c.id === selectedColorId) ?? TIER1_COLORS[0];
+  const allColors = [...TIER1_COLORS, ...TIER2_COLORS];
+  const activeColor = allColors.find(c => c.id === selectedColorId) ?? TIER1_COLORS[0];
 
   const handleDownload = async () => {
     if (!displayRef.current) return;
@@ -114,9 +126,31 @@ export default function Home() {
                         : "border-border hover:border-border/60"
                     )}
                   >
-                    <div
-                      className={cn("absolute inset-0 bg-gradient-to-br", c.gradient)}
-                    />
+                    <div className={cn("absolute inset-0 bg-gradient-to-br", c.gradient)} />
+                    <span className="absolute inset-0 flex items-end justify-start p-2">
+                      <span className="text-xs font-bold text-white drop-shadow-md">{c.label}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Tier 2 color boxes */}
+            {tier === 2 && (
+              <div className="grid grid-cols-2 gap-2">
+                {TIER2_COLORS.map(c => (
+                  <button
+                    key={c.id}
+                    onClick={() => setSelectedColorId(c.id)}
+                    data-testid={`button-color-${c.id}`}
+                    className={cn(
+                      "relative h-16 rounded-md border-2 overflow-hidden transition-all",
+                      selectedColorId === c.id
+                        ? "border-primary scale-105 shadow-lg shadow-primary/30"
+                        : "border-border hover:border-border/60"
+                    )}
+                  >
+                    <div className={cn("absolute inset-0 bg-gradient-to-br", c.gradient)} />
                     <span className="absolute inset-0 flex items-end justify-start p-2">
                       <span className="text-xs font-bold text-white drop-shadow-md">{c.label}</span>
                     </span>
