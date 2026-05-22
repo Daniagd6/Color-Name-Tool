@@ -4,13 +4,22 @@ import { useToast } from "@/hooks/use-toast";
 import { toPng } from "html-to-image";
 import { cn } from "@/lib/utils";
 
+const TIER1_COLORS = [
+  { id: "gold",    label: "Gold",    value: "#f5c518", gradient: "from-yellow-200 via-yellow-500 to-yellow-800" },
+  { id: "crimson", label: "Crimson", value: "#dc143c", gradient: "from-red-300 via-red-600 to-red-900" },
+  { id: "emerald", label: "Emerald", value: "#50c878", gradient: "from-green-200 via-emerald-500 to-green-800" },
+  { id: "sapphire",label: "Sapphire",value: "#0f52ba", gradient: "from-blue-300 via-blue-600 to-blue-900" },
+];
+
 export default function Home() {
   const { toast } = useToast();
   const displayRef = useRef<HTMLDivElement>(null);
   const [text, setText] = useState("Your Name");
   const [tier, setTier] = useState<1 | 2 | 3>(1);
+  const [selectedColorId, setSelectedColorId] = useState("gold");
 
   const displayText = text || "Your Name";
+  const activeColor = TIER1_COLORS.find(c => c.id === selectedColorId) ?? TIER1_COLORS[0];
 
   const handleDownload = async () => {
     if (!displayRef.current) return;
@@ -56,6 +65,8 @@ export default function Home() {
 
         {/* Sidebar */}
         <aside className="w-72 border-r border-border flex flex-col overflow-y-auto shrink-0">
+
+          {/* Text input */}
           <div className="p-6 border-b border-border space-y-2">
             <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Text</label>
             <input
@@ -69,7 +80,7 @@ export default function Home() {
           </div>
 
           {/* Tiers */}
-          <div className="p-6 space-y-3">
+          <div className="p-6 space-y-4">
             <div className="flex gap-1">
               {([1, 2, 3] as const).map(t => (
                 <button
@@ -87,6 +98,32 @@ export default function Home() {
                 </button>
               ))}
             </div>
+
+            {/* Tier 1 color boxes */}
+            {tier === 1 && (
+              <div className="grid grid-cols-2 gap-2">
+                {TIER1_COLORS.map(c => (
+                  <button
+                    key={c.id}
+                    onClick={() => setSelectedColorId(c.id)}
+                    data-testid={`button-color-${c.id}`}
+                    className={cn(
+                      "relative h-16 rounded-md border-2 overflow-hidden transition-all",
+                      selectedColorId === c.id
+                        ? "border-primary scale-105 shadow-lg shadow-primary/30"
+                        : "border-border hover:border-border/60"
+                    )}
+                  >
+                    <div
+                      className={cn("absolute inset-0 bg-gradient-to-br", c.gradient)}
+                    />
+                    <span className="absolute inset-0 flex items-end justify-start p-2">
+                      <span className="text-xs font-bold text-white drop-shadow-md">{c.label}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </aside>
 
@@ -101,7 +138,10 @@ export default function Home() {
             className="px-16 py-12 rounded-lg flex items-center justify-center"
           >
             <h1
-              className="leading-tight font-black break-all text-center bg-gradient-to-r from-yellow-200 via-yellow-500 to-yellow-800 bg-clip-text text-transparent"
+              className={cn(
+                "leading-tight font-black break-all text-center bg-gradient-to-r bg-clip-text text-transparent",
+                activeColor.gradient
+              )}
               style={{ fontSize: 96, fontFamily: "Inter, sans-serif" }}
             >
               {displayText}
