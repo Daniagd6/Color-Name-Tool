@@ -159,7 +159,9 @@ export default function Home() {
               <path d="M9 2 L12.5 7.5 L17 8.5 L13.5 12.5 L14.5 17 L9 14.5 L3.5 17 L4.5 12.5 L1 8.5 L5.5 7.5 Z" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5"/>
             </svg>
           </div>
-          <span className="font-semibold text-foreground tracking-tight">Meredian 3dx Color Name Preview</span>
+          <span className="font-semibold text-foreground tracking-tight">
+            Meredian <span className="text-primary">3dx</span> Color Name Preview
+          </span>
         </div>
         <button
           onClick={handleDownload}
