@@ -5,7 +5,7 @@ import { toPng } from "html-to-image";
 import { cn } from "@/lib/utils";
 
 const TIER1_COLORS = [
-  { id: "gold",    label: "Gold",    gradient: "from-yellow-200 via-yellow-500 to-yellow-800" },
+  { id: "lightgreen", label: "Light Green", gradient: "from-green-100 via-[#9fff99] to-green-400" },
   { id: "crimson", label: "Crimson", gradient: "from-red-300 via-red-600 to-red-900" },
   { id: "emerald", label: "Emerald", gradient: "from-green-200 via-emerald-500 to-green-800" },
   { id: "sapphire",label: "Sapphire",gradient: "from-blue-300 via-blue-600 to-blue-900" },
@@ -27,7 +27,7 @@ export default function Home() {
   const displayRef = useRef<HTMLDivElement>(null);
   const [text, setText] = useState("Your Name");
   const [tier, setTier] = useState<1 | 2 | 3>(1);
-  const [selectedColorId, setSelectedColorId] = useState("gold");
+  const [selectedColorId, setSelectedColorId] = useState("lightgreen");
 
   const displayText = text || "Your Name";
   const allColors = [...TIER1_COLORS, ...TIER2_COLORS];
