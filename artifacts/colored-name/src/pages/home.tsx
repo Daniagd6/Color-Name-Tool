@@ -70,7 +70,6 @@ export default function Home() {
 
           {/* Tiers */}
           <div className="p-6 space-y-3">
-            <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Category</label>
             <div className="flex gap-1">
               {([1, 2, 3] as const).map(t => (
                 <button
