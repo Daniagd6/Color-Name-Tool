@@ -5,22 +5,58 @@ import { toPng } from "html-to-image";
 import { cn } from "@/lib/utils";
 
 const TIER1_COLORS = [
-  { id: "lightgreen", label: "Light Green", gradient: "from-green-100 via-[#9fff99] to-green-400" },
-  { id: "crimson", label: "Crimson", gradient: "from-red-300 via-red-600 to-red-900" },
-  { id: "emerald", label: "Emerald", gradient: "from-green-200 via-emerald-500 to-green-800" },
-  { id: "sapphire",label: "Sapphire",gradient: "from-blue-300 via-blue-600 to-blue-900" },
+  { id: "lightgreen", label: "Light Green", color: "#9fff99" },
+  { id: "crimson",    label: "Crimson",     color: "#dc143c" },
+  { id: "emerald",    label: "Emerald",     color: "#50c878" },
+  { id: "sapphire",   label: "Sapphire",    color: "#0f52ba" },
 ];
 
 const TIER2_COLORS = [
-  { id: "rose",    label: "Rose",    gradient: "from-rose-200 via-rose-500 to-rose-800" },
-  { id: "violet",  label: "Violet",  gradient: "from-violet-300 via-violet-600 to-violet-900" },
-  { id: "amber",   label: "Amber",   gradient: "from-amber-200 via-amber-500 to-amber-800" },
-  { id: "cyan",    label: "Cyan",    gradient: "from-cyan-200 via-cyan-500 to-cyan-800" },
-  { id: "lime",    label: "Lime",    gradient: "from-lime-200 via-lime-500 to-lime-800" },
-  { id: "fuchsia", label: "Fuchsia", gradient: "from-fuchsia-300 via-fuchsia-600 to-fuchsia-900" },
-  { id: "orange",  label: "Orange",  gradient: "from-orange-200 via-orange-500 to-orange-800" },
-  { id: "teal",    label: "Teal",    gradient: "from-teal-200 via-teal-500 to-teal-800" },
+  { id: "rose",    label: "Rose",    color: "#f43f5e" },
+  { id: "violet",  label: "Violet",  color: "#8b5cf6" },
+  { id: "amber",   label: "Amber",   color: "#f59e0b" },
+  { id: "cyan",    label: "Cyan",    color: "#06b6d4" },
+  { id: "lime",    label: "Lime",    color: "#a3e635" },
+  { id: "fuchsia", label: "Fuchsia", color: "#d946ef" },
+  { id: "orange",  label: "Orange",  color: "#f97316" },
+  { id: "teal",    label: "Teal",    color: "#14b8a6" },
 ];
+
+function ColorBox({
+  color,
+  label,
+  selected,
+  onClick,
+  testId,
+}: {
+  color: string;
+  label: string;
+  selected: boolean;
+  onClick: () => void;
+  testId: string;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      data-testid={testId}
+      className={cn(
+        "relative h-16 rounded-md border-2 overflow-hidden transition-all flex items-end justify-start p-2",
+        selected
+          ? "border-white scale-105 shadow-lg"
+          : "border-transparent hover:border-white/40"
+      )}
+      style={{ backgroundColor: color }}
+    >
+      <span className="text-xs font-bold drop-shadow-md" style={{ color }}
+        // white text shadow so label is readable on any bg
+      >
+        <span className="relative" style={{ WebkitTextStroke: "3px rgba(0,0,0,0.5)", paintOrder: "stroke fill" }}>
+          {label}
+        </span>
+      </span>
+    </button>
+  );
+}
 
 export default function Home() {
   const { toast } = useToast();
@@ -111,50 +147,32 @@ export default function Home() {
               ))}
             </div>
 
-            {/* Tier 1 color boxes */}
             {tier === 1 && (
               <div className="grid grid-cols-2 gap-2">
                 {TIER1_COLORS.map(c => (
-                  <button
+                  <ColorBox
                     key={c.id}
+                    color={c.color}
+                    label={c.label}
+                    selected={selectedColorId === c.id}
                     onClick={() => setSelectedColorId(c.id)}
-                    data-testid={`button-color-${c.id}`}
-                    className={cn(
-                      "relative h-16 rounded-md border-2 overflow-hidden transition-all",
-                      selectedColorId === c.id
-                        ? "border-primary scale-105 shadow-lg shadow-primary/30"
-                        : "border-border hover:border-border/60"
-                    )}
-                  >
-                    <div className={cn("absolute inset-0 bg-gradient-to-br", c.gradient)} />
-                    <span className="absolute inset-0 flex items-end justify-start p-2">
-                      <span className="text-xs font-bold text-white drop-shadow-md">{c.label}</span>
-                    </span>
-                  </button>
+                    testId={`button-color-${c.id}`}
+                  />
                 ))}
               </div>
             )}
 
-            {/* Tier 2 color boxes */}
             {tier === 2 && (
               <div className="grid grid-cols-2 gap-2">
                 {TIER2_COLORS.map(c => (
-                  <button
+                  <ColorBox
                     key={c.id}
+                    color={c.color}
+                    label={c.label}
+                    selected={selectedColorId === c.id}
                     onClick={() => setSelectedColorId(c.id)}
-                    data-testid={`button-color-${c.id}`}
-                    className={cn(
-                      "relative h-16 rounded-md border-2 overflow-hidden transition-all",
-                      selectedColorId === c.id
-                        ? "border-primary scale-105 shadow-lg shadow-primary/30"
-                        : "border-border hover:border-border/60"
-                    )}
-                  >
-                    <div className={cn("absolute inset-0 bg-gradient-to-br", c.gradient)} />
-                    <span className="absolute inset-0 flex items-end justify-start p-2">
-                      <span className="text-xs font-bold text-white drop-shadow-md">{c.label}</span>
-                    </span>
-                  </button>
+                    testId={`button-color-${c.id}`}
+                  />
                 ))}
               </div>
             )}
@@ -172,11 +190,8 @@ export default function Home() {
             className="px-16 py-12 rounded-lg flex items-center justify-center"
           >
             <h1
-              className={cn(
-                "leading-tight font-black break-all text-center bg-gradient-to-r bg-clip-text text-transparent",
-                activeColor.gradient
-              )}
-              style={{ fontSize: 96, fontFamily: "Inter, sans-serif" }}
+              className="leading-tight font-black break-all text-center"
+              style={{ fontSize: 96, fontFamily: "Inter, sans-serif", color: activeColor.color }}
             >
               {displayText}
             </h1>
