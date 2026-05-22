@@ -209,47 +209,6 @@ export default function Home() {
             />
           </div>
 
-          {/* Font */}
-          <div className="p-6 border-b border-border space-y-3">
-            <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Font</label>
-            {/* Tier tabs */}
-            <div className="flex gap-1">
-              {([1, 2, 3] as const).map(t => (
-                <button
-                  key={t}
-                  onClick={() => setFontTier(t)}
-                  data-testid={`button-tier-${t}`}
-                  className={cn(
-                    "flex-1 py-1.5 text-xs font-semibold rounded-md border transition-colors",
-                    fontTier === t
-                      ? "bg-primary border-primary text-primary-foreground"
-                      : "border-border text-muted-foreground hover:text-foreground hover:border-border/80"
-                  )}
-                >
-                  Tier {t}
-                </button>
-              ))}
-            </div>
-            {/* Fonts for active tier */}
-            <div className="grid grid-cols-2 gap-2">
-              {FONT_TIERS[fontTier].map(f => (
-                <button
-                  key={f.id}
-                  onClick={() => setFontId(f.id)}
-                  data-testid={`button-font-${f.id}`}
-                  style={{ fontFamily: f.value }}
-                  className={cn(
-                    "px-3 py-2 text-xs rounded-md border transition-colors text-left truncate",
-                    fontId === f.id
-                      ? "border-primary text-primary bg-primary/10"
-                      : "border-border text-muted-foreground hover:border-border/80 hover:text-foreground"
-                  )}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          </div>
 
           {/* Size */}
           <div className="p-6 border-b border-border space-y-3">
