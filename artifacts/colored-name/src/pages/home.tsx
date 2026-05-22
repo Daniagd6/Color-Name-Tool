@@ -196,7 +196,7 @@ export default function Home() {
               {displayText}
             </h1>
             <p
-              className="mt-3 text-sm font-mono tracking-widest text-center uppercase"
+              className="mt-3 text-xl font-mono tracking-widest text-center uppercase"
               style={{ color: activeColor.color, opacity: 0.7 }}
             >
               {activeColor.color}
