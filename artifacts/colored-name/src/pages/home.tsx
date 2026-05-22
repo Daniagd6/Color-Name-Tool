@@ -148,18 +148,25 @@ export default function Home() {
             </div>
 
             {tier === 1 && (
-              <div className="grid grid-cols-2 gap-2">
-                {TIER1_COLORS.map(c => (
-                  <ColorBox
-                    key={c.id}
-                    color={c.color}
-                    label={c.label}
-                    selected={selectedColorId === c.id}
-                    onClick={() => setSelectedColorId(c.id)}
-                    testId={`button-color-${c.id}`}
-                  />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-2 gap-2">
+                  {TIER1_COLORS.map(c => (
+                    <ColorBox
+                      key={c.id}
+                      color={c.color}
+                      label={c.label}
+                      selected={selectedColorId === c.id}
+                      onClick={() => setSelectedColorId(c.id)}
+                      testId={`button-color-${c.id}`}
+                    />
+                  ))}
+                </div>
+                <div className="mt-2 flex items-center justify-center gap-2 py-2 px-3 rounded-md border border-border bg-primary/5">
+                  <span className="text-base font-bold text-primary">6€</span>
+                  <span className="text-muted-foreground text-xs">/</span>
+                  <span className="text-base font-bold text-primary">7$</span>
+                </div>
+              </>
             )}
 
             {tier === 2 && (
