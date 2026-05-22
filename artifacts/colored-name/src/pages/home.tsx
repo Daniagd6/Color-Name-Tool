@@ -2,11 +2,13 @@ import { useState, useRef } from "react";
 import { Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { toPng } from "html-to-image";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   const { toast } = useToast();
   const displayRef = useRef<HTMLDivElement>(null);
   const [text, setText] = useState("Your Name");
+  const [tier, setTier] = useState<1 | 2 | 3>(1);
 
   const displayText = text || "Your Name";
 
@@ -54,7 +56,7 @@ export default function Home() {
 
         {/* Sidebar */}
         <aside className="w-72 border-r border-border flex flex-col overflow-y-auto shrink-0">
-          <div className="p-6 space-y-2">
+          <div className="p-6 border-b border-border space-y-2">
             <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Text</label>
             <input
               value={text}
@@ -64,6 +66,28 @@ export default function Home() {
               data-testid="input-text"
               className="w-full bg-input text-foreground placeholder-muted-foreground text-sm px-3 py-2 rounded-md border border-border focus:outline-none focus:ring-1 focus:ring-ring"
             />
+          </div>
+
+          {/* Tiers */}
+          <div className="p-6 space-y-3">
+            <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Category</label>
+            <div className="flex gap-1">
+              {([1, 2, 3] as const).map(t => (
+                <button
+                  key={t}
+                  onClick={() => setTier(t)}
+                  data-testid={`button-tier-${t}`}
+                  className={cn(
+                    "flex-1 py-1.5 text-xs font-semibold rounded-md border transition-colors",
+                    tier === t
+                      ? "bg-primary border-primary text-primary-foreground"
+                      : "border-border text-muted-foreground hover:text-foreground hover:border-border/80"
+                  )}
+                >
+                  Tier {t}
+                </button>
+              ))}
+            </div>
           </div>
         </aside>
 
