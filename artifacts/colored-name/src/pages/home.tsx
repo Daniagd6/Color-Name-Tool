@@ -153,12 +153,7 @@ export default function Home() {
 
       {/* Header */}
       <header className="border-b border-border px-8 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-7 h-7 rounded-sm bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center">
-            <span className="text-black font-black text-xs">CN</span>
-          </div>
-          <span className="font-semibold text-foreground tracking-tight">Colored Name</span>
-        </div>
+        <span className="font-semibold text-foreground tracking-tight">Colored Name</span>
         <button
           onClick={handleDownload}
           data-testid="button-download"
