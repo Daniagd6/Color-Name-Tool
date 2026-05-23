@@ -258,53 +258,49 @@ function FeedbackBlock() {
   };
 
   return (
-    <div className="w-64 rounded-lg border border-border bg-card shadow-xl p-4 space-y-3">
-      <p className="text-xs font-semibold uppercase tracking-widest text-center text-muted-foreground">
-        Did you enjoy this app?
-      </p>
-      <div className="flex gap-2">
+    <div className="flex items-center gap-3 border border-border rounded-md px-4 py-2 bg-card">
+      <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground whitespace-nowrap">
+        Did you enjoy this?
+      </span>
+      <div className="flex items-center gap-2">
         <button
           onClick={() => vote("like")}
           className={cn(
-            "flex-1 flex items-center justify-center gap-2 py-2 rounded-md font-bold text-sm transition-all border",
+            "flex items-center gap-1.5 px-3 py-1.5 rounded-md font-bold text-sm transition-all border",
             voted === "like"
-              ? "bg-primary text-primary-foreground border-primary shadow-md"
+              ? "bg-primary text-primary-foreground border-primary"
               : "border-border text-muted-foreground hover:border-primary hover:text-primary"
           )}
         >
-          <ThumbsUp className="w-4 h-4" />
+          <ThumbsUp className="w-3.5 h-3.5" />
           Like
           <span className={cn(
-            "text-xs font-mono px-1.5 py-0.5 rounded",
+            "text-xs font-mono px-1 py-0.5 rounded",
             voted === "like" ? "bg-black/20" : "bg-border/60"
           )}>{likes}</span>
         </button>
         <button
           onClick={() => vote("dislike")}
           className={cn(
-            "flex-1 flex items-center justify-center gap-2 py-2 rounded-md font-bold text-sm transition-all border",
+            "flex items-center gap-1.5 px-3 py-1.5 rounded-md font-bold text-sm transition-all border",
             voted === "dislike"
-              ? "bg-muted text-foreground border-muted-foreground shadow-md"
+              ? "bg-muted text-foreground border-muted-foreground"
               : "border-border text-muted-foreground hover:border-muted-foreground hover:text-foreground"
           )}
         >
-          <ThumbsDown className="w-4 h-4" />
+          <ThumbsDown className="w-3.5 h-3.5" />
           Dislike
           <span className={cn(
-            "text-xs font-mono px-1.5 py-0.5 rounded",
+            "text-xs font-mono px-1 py-0.5 rounded",
             voted === "dislike" ? "bg-black/20" : "bg-border/60"
           )}>{dislikes}</span>
         </button>
       </div>
       {voted === "like" && (
-        <p className="text-xs text-center text-primary animate-in fade-in duration-300">
-          🎉 Thanks for the love!
-        </p>
+        <span className="text-xs text-primary whitespace-nowrap animate-in fade-in duration-300">🎉 Thanks for the love!</span>
       )}
       {voted === "dislike" && (
-        <p className="text-xs text-center text-muted-foreground animate-in fade-in duration-300">
-          😔 Sorry to hear that — we'll improve!
-        </p>
+        <span className="text-xs text-muted-foreground whitespace-nowrap animate-in fade-in duration-300">😔 We'll improve!</span>
       )}
     </div>
   );
@@ -476,14 +472,11 @@ export default function Home() {
             Meredian <span className="text-primary">3dx</span> Color Name Preview
           </span>
         </div>
-        <div className="relative">
+        <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 border border-primary/60 rounded-md px-5 py-2 text-primary font-bold text-sm tracking-widest select-none" style={{ letterSpacing: "0.12em" }}>
             ✦ Created by Dania ✦
           </div>
-          {/* Feedback dropdown — anchored below the badge */}
-          <div className="absolute right-0 top-full mt-2 z-50">
-            <FeedbackBlock />
-          </div>
+          <FeedbackBlock />
         </div>
       </header>
 
