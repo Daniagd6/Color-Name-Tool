@@ -129,8 +129,8 @@
 }
 
 @keyframes marquee-scroll {
-  0%   { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .marquee-track {
@@ -140,9 +140,10 @@
 }
 
 .marquee-content {
-  display: inline-block;
+  display: inline-flex;
   white-space: nowrap;
   animation: marquee-scroll 25s linear infinite;
+  min-width: max-content;
 }
 
 @keyframes holo-rotate {

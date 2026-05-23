@@ -244,10 +244,12 @@ function CurrencyChecker() {
 }
 
 function PricingMarquee({ text }: { text: string }) {
+  const repeated = `${text}  ·  ${text}  ·  `;
   return (
     <div className="marquee-track rounded-md border border-border bg-primary/5 py-1.5">
-      <span className="marquee-content text-[11px] font-semibold text-primary/80 tracking-wide px-4">
-        {text}
+      <span className="marquee-content text-[11px] font-semibold text-primary/80 tracking-wide">
+        <span className="px-4">{repeated}</span>
+        <span className="px-4" aria-hidden>{repeated}</span>
       </span>
     </div>
   );
