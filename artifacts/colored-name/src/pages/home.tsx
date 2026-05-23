@@ -260,7 +260,7 @@ function FeedbackBlock() {
   return (
     <div className="flex items-center gap-3 border border-border rounded-md px-4 py-2 bg-card">
       <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground whitespace-nowrap">
-        Did you enjoy this?
+        Did you enjoy this app?
       </span>
       <div className="flex items-center gap-2">
         <button
