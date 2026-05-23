@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "Colored Name"
+title = "Meredian-3dx-color-name-tool"
 version = "1.0.0"
 id = "artifacts/colored-name"
 router = "path"
