@@ -22,6 +22,115 @@ const TIER2_COLORS = [
   { id: "pink",   label: "Pink",   color: "#a3006d", displayCode: "#E60099" },
 ];
 
+const DISPLAY_CURRENCIES = [
+  { code: "USD", flag: "🇺🇸", label: "US Dollar" },
+  { code: "GBP", flag: "🇬🇧", label: "British Pound" },
+  { code: "PLN", flag: "🇵🇱", label: "Polish Złoty" },
+  { code: "CZK", flag: "🇨🇿", label: "Czech Koruna" },
+  { code: "RON", flag: "🇷🇴", label: "Romanian Leu" },
+  { code: "HUF", flag: "🇭🇺", label: "Hungarian Forint" },
+  { code: "UAH", flag: "🇺🇦", label: "Ukrainian Hryvnia" },
+  { code: "RUB", flag: "🇷🇺", label: "Russian Ruble" },
+  { code: "TRY", flag: "🇹🇷", label: "Turkish Lira" },
+  { code: "BRL", flag: "🇧🇷", label: "Brazilian Real" },
+  { code: "CAD", flag: "🇨🇦", label: "Canadian Dollar" },
+  { code: "AUD", flag: "🇦🇺", label: "Australian Dollar" },
+];
+
+function CurrencyChecker() {
+  const [rates, setRates] = useState<Record<string, number> | null>(null);
+  const [amount, setAmount] = useState("10");
+  const [base, setBase] = useState("EUR");
+  const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  const fetchRates = async () => {
+    try {
+      setError(false);
+      const res = await fetch(`https://open.er-api.com/v6/latest/${base}`);
+      if (!res.ok) throw new Error("fetch failed");
+      const data = await res.json();
+      setRates(data.rates as Record<string, number>);
+      setUpdatedAt(new Date());
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    setLoading(true);
+    fetchRates();
+    const id = setInterval(fetchRates, 60_000);
+    return () => clearInterval(id);
+  }, [base]);
+
+  const parsed = parseFloat(amount) || 0;
+  const allCurrencies = ["EUR", "USD", "GBP", "PLN", "CZK", "RON", "HUF", "UAH", "RUB", "TRY", "BRL", "CAD", "AUD"];
+
+  return (
+    <div className="p-5 border-t border-border space-y-3">
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">💱 Live Currency</span>
+        <button onClick={fetchRates} title="Refresh" className="text-muted-foreground hover:text-foreground transition-colors text-xs">
+          ↻ Refresh
+        </button>
+      </div>
+
+      {/* Amount + base selector */}
+      <div className="flex gap-2">
+        <input
+          type="number"
+          min="0"
+          value={amount}
+          onChange={e => setAmount(e.target.value)}
+          className="w-24 bg-background border border-border rounded-md px-2 py-1.5 text-sm font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+        />
+        <select
+          value={base}
+          onChange={e => setBase(e.target.value)}
+          className="flex-1 bg-background border border-border rounded-md px-2 py-1.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+        >
+          {allCurrencies.map(c => (
+            <option key={c} value={c}>{c}</option>
+          ))}
+        </select>
+      </div>
+
+      {/* Results */}
+      {loading && (
+        <div className="text-xs text-muted-foreground animate-pulse">Loading rates…</div>
+      )}
+      {error && (
+        <div className="text-xs text-red-400">Failed to load rates. Check connection.</div>
+      )}
+      {!loading && !error && rates && (
+        <div className="space-y-1">
+          {DISPLAY_CURRENCIES.filter(c => c.code !== base).map(({ code, flag }) => {
+            const rate = rates[code];
+            if (!rate) return null;
+            const converted = (parsed * rate).toFixed(code === "HUF" || code === "RUB" ? 0 : 2);
+            return (
+              <div key={code} className="flex items-center justify-between py-1 border-b border-border/40 last:border-0">
+                <span className="text-xs text-muted-foreground">{flag} {code}</span>
+                <span className="text-xs font-mono font-semibold text-foreground tabular-nums">{converted}</span>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {updatedAt && (
+        <p className="text-[10px] text-muted-foreground/60 text-right">
+          Updated {updatedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function hslToHex(h: number, s: number, l: number): string {
   l /= 100;
   const a = (s * Math.min(l, 1 - l)) / 100;
@@ -466,6 +575,8 @@ export default function Home() {
               </>
             )}
           </div>
+
+          <CurrencyChecker />
         </aside>
 
         {/* Canvas */}
