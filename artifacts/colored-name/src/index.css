@@ -142,7 +142,7 @@
 .marquee-content {
   display: inline-flex;
   white-space: nowrap;
-  animation: marquee-scroll 25s linear infinite;
+  animation: marquee-scroll 23s linear infinite;
   min-width: max-content;
 }
 
