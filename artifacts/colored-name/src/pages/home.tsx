@@ -5,7 +5,7 @@ import { toPng } from "html-to-image";
 import { cn } from "@/lib/utils";
 
 const TIER1_COLORS = [
-  { id: "lightgreen", label: "Light Green", color: "#9fff99" },
+  { id: "lightgreen",  label: "Light Green",  color: "#9fff99" },
   { id: "lightorange", label: "Light Orange", color: "#FF9966" },
   { id: "lightpink",   label: "Light Pink",   color: "#ffb3ff" },
   { id: "lightblue",   label: "Light Blue",   color: "#99ccff" },
@@ -13,13 +13,13 @@ const TIER1_COLORS = [
 
 const TIER2_COLORS = [
   { id: "blue",   label: "Blue",   color: "#0055ff" },
-  { id: "green",  label: "Green",  color: "#1f8a1f" },
+  { id: "green",  label: "Green",  color: "#1f8a1f", displayCode: "#33cc33" },
   { id: "yellow", label: "Yellow", color: "#ffff4f" },
   { id: "red",    label: "Red",    color: "#ff4040" },
   { id: "gray",   label: "Gray",   color: "#a3a3a3" },
   { id: "brown",  label: "Brown",  color: "#8f8040" },
   { id: "purple", label: "Purple", color: "#AD33ff" },
-  { id: "pink",   label: "Pink",   color: "#a3006d" },
+  { id: "pink",   label: "Pink",   color: "#a3006d", displayCode: "#E60099" },
 ];
 
 function ColorBox({
@@ -69,6 +69,7 @@ export default function Home() {
   const displayText = text || "Your Name";
   const allColors = [...TIER1_COLORS, ...TIER2_COLORS];
   const activeColor = allColors.find(c => c.id === selectedColorId) ?? TIER1_COLORS[0];
+  const shownHex = ("displayCode" in activeColor && activeColor.displayCode) ? activeColor.displayCode : activeColor.color;
 
   const handleDownload = async () => {
     if (!displayRef.current) return;
@@ -328,7 +329,7 @@ export default function Home() {
               className="mt-3 text-xl font-mono tracking-widest text-center uppercase"
               style={{ color: activeColor.color, opacity: 0.7 }}
             >
-              {activeColor.color}
+              {shownHex}
             </p>
           </div>
         </main>
