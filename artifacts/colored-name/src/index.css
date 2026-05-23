@@ -142,7 +142,7 @@
 .marquee-content {
   display: inline-block;
   white-space: nowrap;
-  animation: marquee-scroll 30s linear infinite;
+  animation: marquee-scroll 22s linear infinite;
 }
 
 @keyframes holo-rotate {
