@@ -278,27 +278,33 @@ function PricingMarquee({ text }: { text: string }) {
 }
 
 function FeedbackBlock() {
-  const [likes, setLikes] = useState(() => Number(localStorage.getItem("fb_likes") ?? 0));
-  const [dislikes, setDislikes] = useState(() => Number(localStorage.getItem("fb_dislikes") ?? 0));
+  const [likes, setLikes] = useState(0);
+  const [dislikes, setDislikes] = useState(0);
   const [voted, setVoted] = useState<"like" | "dislike" | null>(() => (localStorage.getItem("fb_voted") as "like" | "dislike" | null));
 
-  const vote = (type: "like" | "dislike") => {
+  useEffect(() => {
+    fetch("/api/votes")
+      .then(r => r.json())
+      .then(d => { setLikes(d.likes); setDislikes(d.dislikes); })
+      .catch(() => {});
+  }, []);
+
+  const vote = async (type: "like" | "dislike") => {
     if (voted === type) {
-      const next = type === "like" ? likes - 1 : likes;
-      const nextD = type === "dislike" ? dislikes - 1 : dislikes;
-      if (type === "like") { setLikes(next); localStorage.setItem("fb_likes", String(next)); }
-      if (type === "dislike") { setDislikes(nextD); localStorage.setItem("fb_dislikes", String(nextD)); }
+      const r = await fetch(`/api/votes/${type}`, { method: "DELETE" });
+      const d = await r.json();
+      setLikes(d.likes); setDislikes(d.dislikes);
       setVoted(null);
       localStorage.removeItem("fb_voted");
       return;
     }
-    const newLikes = voted === "like" ? likes - 1 : type === "like" ? likes + 1 : likes;
-    const newDislikes = voted === "dislike" ? dislikes - 1 : type === "dislike" ? dislikes + 1 : dislikes;
-    setLikes(newLikes);
-    setDislikes(newDislikes);
+    if (voted) {
+      await fetch(`/api/votes/${voted}`, { method: "DELETE" });
+    }
+    const r = await fetch(`/api/votes/${type}`, { method: "POST" });
+    const d = await r.json();
+    setLikes(d.likes); setDislikes(d.dislikes);
     setVoted(type);
-    localStorage.setItem("fb_likes", String(newLikes));
-    localStorage.setItem("fb_dislikes", String(newDislikes));
     localStorage.setItem("fb_voted", type);
   };
 
