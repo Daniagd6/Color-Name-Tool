@@ -13,13 +13,13 @@ const TIER1_COLORS = [
 
 const TIER2_COLORS = [
   { id: "blue",   label: "Blue",   color: "#0055ff" },
-  { id: "green",  label: "Green",  color: "#33cc33" },
+  { id: "green",  label: "Green",  color: "#1f8a1f" },
   { id: "yellow", label: "Yellow", color: "#ffff4f" },
   { id: "red",    label: "Red",    color: "#ff4040" },
   { id: "gray",   label: "Gray",   color: "#a3a3a3" },
   { id: "brown",  label: "Brown",  color: "#8f8040" },
   { id: "purple", label: "Purple", color: "#AD33ff" },
-  { id: "pink",   label: "Pink",   color: "#E60099" },
+  { id: "pink",   label: "Pink",   color: "#a3006d" },
 ];
 
 function ColorBox({
