@@ -247,26 +247,26 @@ export default function Home() {
                 <div className="mt-2 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-md border border-border bg-primary/5">
                   {pricing === "regular" && (
                     <div className="flex items-center gap-2">
-                      <span className="text-base font-bold text-primary">6€</span>
+                      <span className="text-base font-bold text-primary">11€</span>
                       <span className="text-muted-foreground text-xs">/</span>
-                      <span className="text-base font-bold text-primary">7$</span>
+                      <span className="text-base font-bold text-primary">13$</span>
                     </div>
                   )}
                   {pricing === "discount" && (
                     <div className="flex items-center gap-2">
-                      <span className="text-xs line-through text-muted-foreground">6€ / 7$</span>
-                      <span className="text-base font-bold text-primary">4.80€</span>
+                      <span className="text-xs line-through text-muted-foreground">11€ / 13$</span>
+                      <span className="text-base font-bold text-primary">8.80€</span>
                       <span className="text-muted-foreground text-xs">/</span>
-                      <span className="text-base font-bold text-primary">5.60$</span>
+                      <span className="text-base font-bold text-primary">10.40$</span>
                       <span className="text-xs font-semibold text-green-400 ml-1">-20%</span>
                     </div>
                   )}
                   {pricing === "1plus1" && (
                     <div className="flex flex-col items-center gap-0.5">
                       <div className="flex items-center gap-1">
-                        <span className="text-base font-bold text-primary">9€</span>
+                        <span className="text-base font-bold text-primary">16.50€</span>
                         <span className="text-muted-foreground text-xs">/</span>
-                        <span className="text-base font-bold text-primary">10.50$</span>
+                        <span className="text-base font-bold text-primary">19.50$</span>
                       </div>
                       <span className="text-xs text-muted-foreground">1st full + 2nd at <span className="text-green-400 font-semibold">50% off</span></span>
                     </div>
