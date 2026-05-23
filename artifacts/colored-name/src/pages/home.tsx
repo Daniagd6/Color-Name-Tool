@@ -12,14 +12,14 @@ const TIER1_COLORS = [
 ];
 
 const TIER2_COLORS = [
-  { id: "rose",    label: "Rose",    color: "#f43f5e" },
-  { id: "violet",  label: "Violet",  color: "#8b5cf6" },
-  { id: "amber",   label: "Amber",   color: "#f59e0b" },
-  { id: "cyan",    label: "Cyan",    color: "#06b6d4" },
-  { id: "lime",    label: "Lime",    color: "#a3e635" },
-  { id: "fuchsia", label: "Fuchsia", color: "#d946ef" },
-  { id: "orange",  label: "Orange",  color: "#f97316" },
-  { id: "teal",    label: "Teal",    color: "#14b8a6" },
+  { id: "blue",   label: "Blue",   color: "#0055ff" },
+  { id: "green",  label: "Green",  color: "#33cc33" },
+  { id: "yellow", label: "Yellow", color: "#ffff4f" },
+  { id: "red",    label: "Red",    color: "#ff4040" },
+  { id: "gray",   label: "Gray",   color: "#a3a3a3" },
+  { id: "brown",  label: "Brown",  color: "#8f8040" },
+  { id: "purple", label: "Purple", color: "#AD33ff" },
+  { id: "pink",   label: "Pink",   color: "#E60099" },
 ];
 
 function ColorBox({
@@ -228,18 +228,82 @@ export default function Home() {
             )}
 
             {tier === 2 && (
-              <div className="grid grid-cols-2 gap-2">
-                {TIER2_COLORS.map(c => (
-                  <ColorBox
-                    key={c.id}
-                    color={c.color}
-                    label={c.label}
-                    selected={selectedColorId === c.id}
-                    onClick={() => setSelectedColorId(c.id)}
-                    testId={`button-color-${c.id}`}
-                  />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-2 gap-2">
+                  {TIER2_COLORS.map(c => (
+                    <ColorBox
+                      key={c.id}
+                      color={c.color}
+                      label={c.label}
+                      selected={selectedColorId === c.id}
+                      onClick={() => setSelectedColorId(c.id)}
+                      testId={`button-color-${c.id}`}
+                    />
+                  ))}
+                </div>
+
+                {/* Price display */}
+                <div className="mt-2 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-md border border-border bg-primary/5">
+                  {pricing === "regular" && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-base font-bold text-primary">6€</span>
+                      <span className="text-muted-foreground text-xs">/</span>
+                      <span className="text-base font-bold text-primary">7$</span>
+                    </div>
+                  )}
+                  {pricing === "discount" && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs line-through text-muted-foreground">6€ / 7$</span>
+                      <span className="text-base font-bold text-primary">4.80€</span>
+                      <span className="text-muted-foreground text-xs">/</span>
+                      <span className="text-base font-bold text-primary">5.60$</span>
+                      <span className="text-xs font-semibold text-green-400 ml-1">-20%</span>
+                    </div>
+                  )}
+                  {pricing === "1plus1" && (
+                    <div className="flex flex-col items-center gap-0.5">
+                      <div className="flex items-center gap-1">
+                        <span className="text-base font-bold text-primary">9€</span>
+                        <span className="text-muted-foreground text-xs">/</span>
+                        <span className="text-base font-bold text-primary">10.50$</span>
+                      </div>
+                      <span className="text-xs text-muted-foreground">1st full + 2nd at <span className="text-green-400 font-semibold">50% off</span></span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Pricing options */}
+                <div className="grid grid-cols-3 gap-1">
+                  {(["regular", "discount", "1plus1"] as const).map((opt) => {
+                    const labels = { regular: "Regular", discount: "Discount", "1plus1": "Special offer" };
+                    const activeClass = {
+                      regular: "bg-primary border-primary text-primary-foreground",
+                      discount: "bg-green-600 border-green-600 text-white",
+                      "1plus1": "bg-blue-600 border-blue-600 text-white",
+                    };
+                    return (
+                      <button
+                        key={opt}
+                        onClick={() => setPricing(opt)}
+                        className={cn(
+                          "py-2 text-xs font-semibold rounded-md border transition-colors",
+                          pricing === opt
+                            ? activeClass[opt]
+                            : "border-border text-muted-foreground hover:text-foreground"
+                        )}
+                      >
+                        {labels[opt]}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {pricing === "1plus1" && (
+                  <div className="rounded-md border border-blue-600/40 bg-blue-600/10 px-3 py-2.5 text-xs text-blue-200 leading-relaxed">
+                    🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
+                  </div>
+                )}
+              </>
             )}
           </div>
         </aside>
