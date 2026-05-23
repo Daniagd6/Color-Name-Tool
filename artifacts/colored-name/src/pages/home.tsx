@@ -607,7 +607,7 @@ export default function Home() {
                     🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
                   </div>
                 )}
-                <PricingMarquee text="✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more  ·  ✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more" />
+                <PricingMarquee text="✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more ✦" />
               </>
             )}
 
@@ -687,7 +687,7 @@ export default function Home() {
                     🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
                   </div>
                 )}
-                <PricingMarquee text="✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more  ·  ✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more" />
+                <PricingMarquee text="✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more ✦" />
               </>
             )}
             {tier === 3 && (
@@ -759,7 +759,7 @@ export default function Home() {
                     🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
                   </div>
                 )}
-                <PricingMarquee text="✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more  ·  ✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more" />
+                <PricingMarquee text="✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more ✦" />
               </>
             )}
           </div>
