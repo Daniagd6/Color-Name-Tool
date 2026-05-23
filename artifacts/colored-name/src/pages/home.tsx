@@ -605,7 +605,7 @@ export default function Home() {
                     🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
                   </div>
                 )}
-                <PricingMarquee text="✦ Regular: 6€ / 7$  ·  Discount -20%: 4.80€ / 5.60$  ·  Special offer 1+1: 9€ / 10.50$  ✦  Regular: 6€ / 7$  ·  Discount -20%: 4.80€ / 5.60$  ·  Special offer 1+1: 9€ / 10.50$" />
+                <PricingMarquee text="✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more  ·  ✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more" />
               </>
             )}
 
@@ -685,7 +685,7 @@ export default function Home() {
                     🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
                   </div>
                 )}
-                <PricingMarquee text="✦ Regular: 11€ / 13$  ·  Discount -20%: 8.80€ / 10.40$  ·  Special offer 1+1: 16.50€ / 19.50$  ✦  Regular: 11€ / 13$  ·  Discount -20%: 8.80€ / 10.40$  ·  Special offer 1+1: 16.50€ / 19.50$" />
+                <PricingMarquee text="✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more  ·  ✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more" />
               </>
             )}
             {tier === 3 && (
@@ -757,7 +757,7 @@ export default function Home() {
                     🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
                   </div>
                 )}
-                <PricingMarquee text="✦ Regular: 44€ / 51$  ·  Discount -20%: 35.20€ / 40.80$  ·  Special offer 1+1: 66€ / 76.50$  ✦  Regular: 44€ / 51$  ·  Discount -20%: 35.20€ / 40.80$  ·  Special offer 1+1: 66€ / 76.50$" />
+                <PricingMarquee text="✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more  ·  ✦ The Discount is exclusively available on special occasions — Saint Patrick's Day, Easter, Christmas & more" />
               </>
             )}
           </div>
