@@ -22,9 +22,20 @@ const TIER2_COLORS = [
   { id: "pink",   label: "Pink",   color: "#a3006d", displayCode: "#E60099" },
 ];
 
-const DISPLAY_CURRENCIES = [
+const ALL_CURRENCIES = [
+  { code: "EUR", flag: "🇪🇺", label: "Euro" },
   { code: "USD", flag: "🇺🇸", label: "US Dollar" },
   { code: "GBP", flag: "🇬🇧", label: "British Pound" },
+  { code: "CHF", flag: "🇨🇭", label: "Swiss Franc" },
+  { code: "JPY", flag: "🇯🇵", label: "Japanese Yen" },
+  { code: "CNY", flag: "🇨🇳", label: "Chinese Yuan" },
+  { code: "CAD", flag: "🇨🇦", label: "Canadian Dollar" },
+  { code: "AUD", flag: "🇦🇺", label: "Australian Dollar" },
+  { code: "NZD", flag: "🇳🇿", label: "New Zealand Dollar" },
+  { code: "SGD", flag: "🇸🇬", label: "Singapore Dollar" },
+  { code: "HKD", flag: "🇭🇰", label: "Hong Kong Dollar" },
+  { code: "KRW", flag: "🇰🇷", label: "South Korean Won" },
+  { code: "INR", flag: "🇮🇳", label: "Indian Rupee" },
   { code: "PLN", flag: "🇵🇱", label: "Polish Złoty" },
   { code: "CZK", flag: "🇨🇿", label: "Czech Koruna" },
   { code: "RON", flag: "🇷🇴", label: "Romanian Leu" },
@@ -32,10 +43,40 @@ const DISPLAY_CURRENCIES = [
   { code: "UAH", flag: "🇺🇦", label: "Ukrainian Hryvnia" },
   { code: "RUB", flag: "🇷🇺", label: "Russian Ruble" },
   { code: "TRY", flag: "🇹🇷", label: "Turkish Lira" },
+  { code: "SEK", flag: "🇸🇪", label: "Swedish Krona" },
+  { code: "NOK", flag: "🇳🇴", label: "Norwegian Krone" },
+  { code: "DKK", flag: "🇩🇰", label: "Danish Krone" },
+  { code: "ISK", flag: "🇮🇸", label: "Icelandic Króna" },
+  { code: "HRK", flag: "🇭🇷", label: "Croatian Kuna" },
+  { code: "BGN", flag: "🇧🇬", label: "Bulgarian Lev" },
+  { code: "SKK", flag: "🇸🇰", label: "Slovak Koruna" },
   { code: "BRL", flag: "🇧🇷", label: "Brazilian Real" },
-  { code: "CAD", flag: "🇨🇦", label: "Canadian Dollar" },
-  { code: "AUD", flag: "🇦🇺", label: "Australian Dollar" },
+  { code: "MXN", flag: "🇲🇽", label: "Mexican Peso" },
+  { code: "ARS", flag: "🇦🇷", label: "Argentine Peso" },
+  { code: "CLP", flag: "🇨🇱", label: "Chilean Peso" },
+  { code: "COP", flag: "🇨🇴", label: "Colombian Peso" },
+  { code: "PEN", flag: "🇵🇪", label: "Peruvian Sol" },
+  { code: "ZAR", flag: "🇿🇦", label: "South African Rand" },
+  { code: "EGP", flag: "🇪🇬", label: "Egyptian Pound" },
+  { code: "NGN", flag: "🇳🇬", label: "Nigerian Naira" },
+  { code: "GHS", flag: "🇬🇭", label: "Ghanaian Cedi" },
+  { code: "KES", flag: "🇰🇪", label: "Kenyan Shilling" },
+  { code: "SAR", flag: "🇸🇦", label: "Saudi Riyal" },
+  { code: "AED", flag: "🇦🇪", label: "UAE Dirham" },
+  { code: "QAR", flag: "🇶🇦", label: "Qatari Riyal" },
+  { code: "ILS", flag: "🇮🇱", label: "Israeli Shekel" },
+  { code: "PKR", flag: "🇵🇰", label: "Pakistani Rupee" },
+  { code: "BDT", flag: "🇧🇩", label: "Bangladeshi Taka" },
+  { code: "IDR", flag: "🇮🇩", label: "Indonesian Rupiah" },
+  { code: "MYR", flag: "🇲🇾", label: "Malaysian Ringgit" },
+  { code: "THB", flag: "🇹🇭", label: "Thai Baht" },
+  { code: "VND", flag: "🇻🇳", label: "Vietnamese Dong" },
+  { code: "PHP", flag: "🇵🇭", label: "Philippine Peso" },
+  { code: "TWD", flag: "🇹🇼", label: "Taiwan Dollar" },
 ];
+
+const DEFAULT_VISIBLE = new Set(["USD","GBP","PLN","CZK","RON","HUF","UAH","RUB","TRY","BRL","CAD","AUD","CHF","JPY","SEK","NOK","DKK","ZAR","SAR","AED"]);
+const ZERO_DECIMALS = new Set(["HUF","RUB","KRW","IDR","VND","ISK","CLP","NGN"]);
 
 function CurrencyChecker() {
   const [rates, setRates] = useState<Record<string, number> | null>(null);
@@ -44,12 +85,15 @@ function CurrencyChecker() {
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [search, setSearch] = useState("");
+  const [visible, setVisible] = useState<Set<string>>(new Set(DEFAULT_VISIBLE));
+  const [managing, setManaging] = useState(false);
 
-  const fetchRates = async () => {
+  const fetchRates = async (b = base) => {
     try {
       setError(false);
-      const res = await fetch(`https://open.er-api.com/v6/latest/${base}`);
-      if (!res.ok) throw new Error("fetch failed");
+      const res = await fetch(`https://open.er-api.com/v6/latest/${b}`);
+      if (!res.ok) throw new Error();
       const data = await res.json();
       setRates(data.rates as Record<string, number>);
       setUpdatedAt(new Date());
@@ -62,24 +106,50 @@ function CurrencyChecker() {
 
   useEffect(() => {
     setLoading(true);
-    fetchRates();
-    const id = setInterval(fetchRates, 60_000);
+    fetchRates(base);
+    const id = setInterval(() => fetchRates(base), 60_000);
     return () => clearInterval(id);
   }, [base]);
 
+  const toggleVisible = (code: string) => {
+    setVisible(prev => {
+      const next = new Set(prev);
+      next.has(code) ? next.delete(code) : next.add(code);
+      return next;
+    });
+  };
+
   const parsed = parseFloat(amount) || 0;
-  const allCurrencies = ["EUR", "USD", "GBP", "PLN", "CZK", "RON", "HUF", "UAH", "RUB", "TRY", "BRL", "CAD", "AUD"];
+  const searchLower = search.toLowerCase();
+
+  const filtered = ALL_CURRENCIES.filter(c =>
+    c.code !== base &&
+    (c.code.toLowerCase().includes(searchLower) || c.label.toLowerCase().includes(searchLower))
+  );
+
+  const displayed = managing ? filtered : filtered.filter(c => visible.has(c.code));
 
   return (
     <div className="p-5 border-t border-border space-y-3">
+      {/* Header */}
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">💱 Live Currency</span>
-        <button onClick={fetchRates} title="Refresh" className="text-muted-foreground hover:text-foreground transition-colors text-xs">
-          ↻ Refresh
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setManaging(m => !m)}
+            className={cn("text-xs px-2 py-0.5 rounded border transition-colors",
+              managing ? "border-primary text-primary" : "border-border text-muted-foreground hover:text-foreground"
+            )}
+          >
+            {managing ? "Done" : "Manage"}
+          </button>
+          <button onClick={() => fetchRates(base)} title="Refresh" className="text-muted-foreground hover:text-foreground transition-colors text-xs">
+            ↻
+          </button>
+        </div>
       </div>
 
-      {/* Amount + base selector */}
+      {/* Amount + base */}
       <div className="flex gap-2">
         <input
           type="number"
@@ -90,41 +160,83 @@ function CurrencyChecker() {
         />
         <select
           value={base}
-          onChange={e => setBase(e.target.value)}
+          onChange={e => { setBase(e.target.value); setLoading(true); }}
           className="flex-1 bg-background border border-border rounded-md px-2 py-1.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
         >
-          {allCurrencies.map(c => (
-            <option key={c} value={c}>{c}</option>
+          {ALL_CURRENCIES.map(c => (
+            <option key={c.code} value={c.code}>{c.flag} {c.code} — {c.label}</option>
           ))}
         </select>
       </div>
 
+      {/* Search */}
+      <input
+        type="text"
+        placeholder="Search currency…"
+        value={search}
+        onChange={e => setSearch(e.target.value)}
+        className="w-full bg-background border border-border rounded-md px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+      />
+
+      {/* Status */}
+      {loading && <div className="text-xs text-muted-foreground animate-pulse">Loading rates…</div>}
+      {error && <div className="text-xs text-red-400">Failed to load rates. Check connection.</div>}
+
       {/* Results */}
-      {loading && (
-        <div className="text-xs text-muted-foreground animate-pulse">Loading rates…</div>
-      )}
-      {error && (
-        <div className="text-xs text-red-400">Failed to load rates. Check connection.</div>
-      )}
       {!loading && !error && rates && (
-        <div className="space-y-1">
-          {DISPLAY_CURRENCIES.filter(c => c.code !== base).map(({ code, flag }) => {
+        <div className="space-y-0.5 max-h-64 overflow-y-auto pr-1">
+          {displayed.length === 0 && (
+            <p className="text-xs text-muted-foreground py-2">No currencies match.</p>
+          )}
+          {displayed.map(({ code, flag, label }) => {
             const rate = rates[code];
             if (!rate) return null;
-            const converted = (parsed * rate).toFixed(code === "HUF" || code === "RUB" ? 0 : 2);
+            const converted = (parsed * rate).toFixed(ZERO_DECIMALS.has(code) ? 0 : 2);
+            const isOn = visible.has(code);
             return (
-              <div key={code} className="flex items-center justify-between py-1 border-b border-border/40 last:border-0">
-                <span className="text-xs text-muted-foreground">{flag} {code}</span>
-                <span className="text-xs font-mono font-semibold text-foreground tabular-nums">{converted}</span>
+              <div
+                key={code}
+                className={cn(
+                  "flex items-center justify-between py-1.5 px-1 rounded transition-colors border-b border-border/30 last:border-0",
+                  managing && "hover:bg-border/20 cursor-pointer"
+                )}
+                onClick={managing ? () => toggleVisible(code) : undefined}
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  {managing && (
+                    <div className={cn("w-3.5 h-3.5 rounded-sm border flex items-center justify-center flex-shrink-0",
+                      isOn ? "bg-primary border-primary" : "border-border"
+                    )}>
+                      {isOn && <span className="text-[9px] text-primary-foreground font-bold leading-none">✓</span>}
+                    </div>
+                  )}
+                  <span className="text-xs text-muted-foreground">{flag}</span>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-xs font-semibold text-foreground leading-tight">{code}</span>
+                    {managing && <span className="text-[10px] text-muted-foreground/70 truncate leading-tight">{label}</span>}
+                  </div>
+                </div>
+                {!managing && (
+                  <span className="text-xs font-mono font-semibold text-foreground tabular-nums">{converted}</span>
+                )}
+                {managing && (
+                  <span className="text-xs font-mono text-muted-foreground tabular-nums">{converted}</span>
+                )}
               </div>
             );
           })}
         </div>
       )}
 
-      {updatedAt && (
+      {updatedAt && !managing && (
         <p className="text-[10px] text-muted-foreground/60 text-right">
           Updated {updatedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+          {" · "}{visible.size} shown
+        </p>
+      )}
+      {managing && (
+        <p className="text-[10px] text-muted-foreground/60 text-right">
+          {visible.size} selected — click rows to toggle
         </p>
       )}
     </div>
