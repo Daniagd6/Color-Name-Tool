@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Download } from "lucide-react";
+import { ThumbsUp, ThumbsDown } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { toPng } from "html-to-image";
 import { cn } from "@/lib/utils";
@@ -243,6 +243,73 @@ function CurrencyChecker() {
   );
 }
 
+function FeedbackBlock() {
+  const [likes, setLikes] = useState(0);
+  const [dislikes, setDislikes] = useState(0);
+  const [voted, setVoted] = useState<"like" | "dislike" | null>(null);
+
+  const vote = (type: "like" | "dislike") => {
+    if (voted === type) return;
+    if (voted === "like") setLikes(l => l - 1);
+    if (voted === "dislike") setDislikes(d => d - 1);
+    if (type === "like") setLikes(l => l + 1);
+    if (type === "dislike") setDislikes(d => d + 1);
+    setVoted(type);
+  };
+
+  return (
+    <div className="p-5 border-t border-border space-y-3 mt-auto">
+      <p className="text-xs font-semibold uppercase tracking-widest text-center text-muted-foreground">
+        Did you enjoy this app?
+      </p>
+      <div className="flex gap-2">
+        <button
+          onClick={() => vote("like")}
+          className={cn(
+            "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md font-bold text-sm transition-all border",
+            voted === "like"
+              ? "bg-primary text-primary-foreground border-primary shadow-md scale-[1.02]"
+              : "border-border text-muted-foreground hover:border-primary hover:text-primary"
+          )}
+        >
+          <ThumbsUp className="w-4 h-4" />
+          Like
+          <span className={cn(
+            "text-xs font-mono px-1.5 py-0.5 rounded",
+            voted === "like" ? "bg-black/20" : "bg-border"
+          )}>{likes}</span>
+        </button>
+        <button
+          onClick={() => vote("dislike")}
+          className={cn(
+            "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md font-bold text-sm transition-all border",
+            voted === "dislike"
+              ? "bg-muted text-foreground border-muted-foreground shadow-md scale-[1.02]"
+              : "border-border text-muted-foreground hover:border-muted-foreground hover:text-foreground"
+          )}
+        >
+          <ThumbsDown className="w-4 h-4" />
+          Dislike
+          <span className={cn(
+            "text-xs font-mono px-1.5 py-0.5 rounded",
+            voted === "dislike" ? "bg-black/20" : "bg-border"
+          )}>{dislikes}</span>
+        </button>
+      </div>
+      {voted === "like" && (
+        <p className="text-xs text-center text-primary animate-in fade-in duration-300">
+          🎉 Thanks for the love!
+        </p>
+      )}
+      {voted === "dislike" && (
+        <p className="text-xs text-center text-muted-foreground animate-in fade-in duration-300">
+          😔 Sorry to hear that — we'll improve!
+        </p>
+      )}
+    </div>
+  );
+}
+
 function hslToHex(h: number, s: number, l: number): string {
   l /= 100;
   const a = (s * Math.min(l, 1 - l)) / 100;
@@ -409,14 +476,9 @@ export default function Home() {
             Meredian <span className="text-primary">3dx</span> Color Name Preview
           </span>
         </div>
-        <button
-          onClick={handleDownload}
-          data-testid="button-download"
-          className="flex items-center gap-2 bg-primary text-primary-foreground font-semibold text-sm px-4 py-2 rounded-md hover:opacity-90 transition-opacity"
-        >
-          <Download className="w-4 h-4" />
-          Download PNG
-        </button>
+        <div className="flex items-center gap-2 border border-primary/60 rounded-md px-5 py-2 text-primary font-bold text-sm tracking-widest select-none" style={{ letterSpacing: "0.12em" }}>
+          ✦ Created by Dania ✦
+        </div>
       </header>
 
       {/* Main */}
@@ -689,6 +751,9 @@ export default function Home() {
           </div>
 
           <CurrencyChecker />
+
+          {/* Feedback */}
+          <FeedbackBlock />
         </aside>
 
         {/* Canvas */}
