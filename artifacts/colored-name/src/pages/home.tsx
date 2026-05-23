@@ -278,17 +278,28 @@ function PricingMarquee({ text }: { text: string }) {
 }
 
 function FeedbackBlock() {
-  const [likes, setLikes] = useState(0);
-  const [dislikes, setDislikes] = useState(0);
-  const [voted, setVoted] = useState<"like" | "dislike" | null>(null);
+  const [likes, setLikes] = useState(() => Number(localStorage.getItem("fb_likes") ?? 0));
+  const [dislikes, setDislikes] = useState(() => Number(localStorage.getItem("fb_dislikes") ?? 0));
+  const [voted, setVoted] = useState<"like" | "dislike" | null>(() => (localStorage.getItem("fb_voted") as "like" | "dislike" | null));
 
   const vote = (type: "like" | "dislike") => {
-    if (voted === type) return;
-    if (voted === "like") setLikes(l => l - 1);
-    if (voted === "dislike") setDislikes(d => d - 1);
-    if (type === "like") setLikes(l => l + 1);
-    if (type === "dislike") setDislikes(d => d + 1);
+    if (voted === type) {
+      const next = type === "like" ? likes - 1 : likes;
+      const nextD = type === "dislike" ? dislikes - 1 : dislikes;
+      if (type === "like") { setLikes(next); localStorage.setItem("fb_likes", String(next)); }
+      if (type === "dislike") { setDislikes(nextD); localStorage.setItem("fb_dislikes", String(nextD)); }
+      setVoted(null);
+      localStorage.removeItem("fb_voted");
+      return;
+    }
+    const newLikes = voted === "like" ? likes - 1 : type === "like" ? likes + 1 : likes;
+    const newDislikes = voted === "dislike" ? dislikes - 1 : type === "dislike" ? dislikes + 1 : dislikes;
+    setLikes(newLikes);
+    setDislikes(newDislikes);
     setVoted(type);
+    localStorage.setItem("fb_likes", String(newLikes));
+    localStorage.setItem("fb_dislikes", String(newDislikes));
+    localStorage.setItem("fb_voted", type);
   };
 
   return (
