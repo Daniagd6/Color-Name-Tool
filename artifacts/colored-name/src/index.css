@@ -128,6 +128,23 @@
   100% { background-position: 100% 100%; opacity: 1; }
 }
 
+@keyframes marquee-scroll {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.marquee-track {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-content {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee-scroll 18s linear infinite;
+}
+
 @keyframes holo-rotate {
   0%   { box-shadow: 0 0 8px 2px rgba(255,0,128,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }
   17%  { box-shadow: 0 0 8px 2px rgba(255,165,0,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }

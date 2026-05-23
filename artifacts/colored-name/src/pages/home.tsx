@@ -243,6 +243,16 @@ function CurrencyChecker() {
   );
 }
 
+function PricingMarquee({ text }: { text: string }) {
+  return (
+    <div className="marquee-track rounded-md border border-border bg-primary/5 py-1.5">
+      <span className="marquee-content text-[11px] font-semibold text-primary/80 tracking-wide px-4">
+        {text}
+      </span>
+    </div>
+  );
+}
+
 function FeedbackBlock() {
   const [likes, setLikes] = useState(0);
   const [dislikes, setDislikes] = useState(0);
@@ -595,6 +605,7 @@ export default function Home() {
                     🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
                   </div>
                 )}
+                <PricingMarquee text="✦ Regular: 6€ / 7$  ·  Discount -20%: 4.80€ / 5.60$  ·  Special offer 1+1: 9€ / 10.50$  ✦  Regular: 6€ / 7$  ·  Discount -20%: 4.80€ / 5.60$  ·  Special offer 1+1: 9€ / 10.50$" />
               </>
             )}
 
@@ -674,6 +685,7 @@ export default function Home() {
                     🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
                   </div>
                 )}
+                <PricingMarquee text="✦ Regular: 11€ / 13$  ·  Discount -20%: 8.80€ / 10.40$  ·  Special offer 1+1: 16.50€ / 19.50$  ✦  Regular: 11€ / 13$  ·  Discount -20%: 8.80€ / 10.40$  ·  Special offer 1+1: 16.50€ / 19.50$" />
               </>
             )}
             {tier === 3 && (
@@ -745,6 +757,7 @@ export default function Home() {
                     🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
                   </div>
                 )}
+                <PricingMarquee text="✦ Regular: 44€ / 51$  ·  Discount -20%: 35.20€ / 40.80$  ·  Special offer 1+1: 66€ / 76.50$  ✦  Regular: 44€ / 51$  ·  Discount -20%: 35.20€ / 40.80$  ·  Special offer 1+1: 66€ / 76.50$" />
               </>
             )}
           </div>
