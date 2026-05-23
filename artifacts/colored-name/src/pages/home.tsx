@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { toPng } from "html-to-image";
@@ -21,6 +21,92 @@ const TIER2_COLORS = [
   { id: "purple", label: "Purple", color: "#AD33ff" },
   { id: "pink",   label: "Pink",   color: "#a3006d", displayCode: "#E60099" },
 ];
+
+function hslToHex(h: number, s: number, l: number): string {
+  l /= 100;
+  const a = (s * Math.min(l, 1 - l)) / 100;
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12;
+    const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+    return Math.round(255 * color).toString(16).padStart(2, "0");
+  };
+  return `#${f(0)}${f(8)}${f(4)}`;
+}
+
+function ColorWheel({ color, onChange }: { color: string; onChange: (c: string) => void }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [lightness, setLightness] = useState(55);
+  const SIZE = 200;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const center = SIZE / 2;
+    const radius = center - 2;
+    ctx.clearRect(0, 0, SIZE, SIZE);
+    for (let angle = 0; angle < 360; angle += 1) {
+      const start = (angle - 0.5) * (Math.PI / 180);
+      const end = (angle + 0.5) * (Math.PI / 180);
+      const grad = ctx.createRadialGradient(center, center, 0, center, center, radius);
+      grad.addColorStop(0, `hsl(${angle}, 0%, ${lightness}%)`);
+      grad.addColorStop(1, `hsl(${angle}, 100%, ${lightness}%)`);
+      ctx.beginPath();
+      ctx.moveTo(center, center);
+      ctx.arc(center, center, radius, start, end);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+  }, [lightness]);
+
+  const pick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const cx = SIZE / 2;
+    const x = (e.clientX - rect.left) * (SIZE / rect.width) - cx;
+    const y = (e.clientY - rect.top) * (SIZE / rect.height) - cx;
+    const dist = Math.sqrt(x * x + y * y);
+    if (dist > cx) return;
+    const hue = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+    const sat = Math.min((dist / (cx - 2)) * 100, 100);
+    onChange(hslToHex(hue, sat, lightness));
+  };
+
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <div className="relative">
+        <canvas
+          ref={canvasRef}
+          width={SIZE}
+          height={SIZE}
+          onClick={pick}
+          className="rounded-full cursor-crosshair border-2 border-border"
+          style={{ width: SIZE, height: SIZE }}
+        />
+        <div
+          className="absolute inset-0 flex items-center justify-center pointer-events-none"
+        >
+          <div
+            className="w-10 h-10 rounded-full border-4 border-white shadow-lg"
+            style={{ backgroundColor: color }}
+          />
+        </div>
+      </div>
+      <div className="w-full flex items-center gap-2">
+        <span className="text-xs text-muted-foreground">Dark</span>
+        <input
+          type="range" min={15} max={85} value={lightness}
+          onChange={e => setLightness(Number(e.target.value))}
+          className="flex-1 accent-yellow-500 cursor-pointer"
+        />
+        <span className="text-xs text-muted-foreground">Light</span>
+      </div>
+    </div>
+  );
+}
 
 function ColorBox({
   color,
@@ -310,37 +396,10 @@ export default function Home() {
             )}
             {tier === 3 && (
               <>
-                {/* Color palette picker */}
-                <div className="space-y-3">
-                  <p className="text-xs text-muted-foreground">Pick any color from the palette</p>
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="color"
-                      value={tier3Color}
-                      onChange={e => setTier3Color(e.target.value)}
-                      className="w-16 h-16 rounded-lg cursor-pointer border-0 p-0.5 bg-transparent"
-                      style={{ accentColor: tier3Color }}
-                    />
-                    <div className="flex flex-col gap-1">
-                      <span className="text-xs font-mono uppercase font-bold" style={{ color: tier3Color }}>{tier3Color}</span>
-                      <span className="text-xs text-muted-foreground">Click to open palette</span>
-                    </div>
-                  </div>
-                  {/* Quick color presets */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {["#ff0000","#ff6600","#ffff00","#00cc00","#00ccff","#0055ff","#8800ff","#ff00aa","#ffffff","#888888","#000000","#ff69b4"].map(c => (
-                      <button
-                        key={c}
-                        onClick={() => setTier3Color(c)}
-                        title={c}
-                        className="w-6 h-6 rounded-full border-2 transition-all hover:scale-110"
-                        style={{
-                          backgroundColor: c,
-                          borderColor: tier3Color === c ? "white" : "transparent",
-                        }}
-                      />
-                    ))}
-                  </div>
+                {/* Circular color wheel */}
+                <ColorWheel color={tier3Color} onChange={setTier3Color} />
+                <div className="text-center">
+                  <span className="text-sm font-mono font-bold uppercase" style={{ color: tier3Color }}>{tier3Color}</span>
                 </div>
 
                 {/* Price display */}
