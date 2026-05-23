@@ -258,7 +258,7 @@ function FeedbackBlock() {
   };
 
   return (
-    <div className="p-5 border-t border-border space-y-3 mt-auto">
+    <div className="w-64 rounded-lg border border-border bg-card shadow-xl p-4 space-y-3">
       <p className="text-xs font-semibold uppercase tracking-widest text-center text-muted-foreground">
         Did you enjoy this app?
       </p>
@@ -266,9 +266,9 @@ function FeedbackBlock() {
         <button
           onClick={() => vote("like")}
           className={cn(
-            "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md font-bold text-sm transition-all border",
+            "flex-1 flex items-center justify-center gap-2 py-2 rounded-md font-bold text-sm transition-all border",
             voted === "like"
-              ? "bg-primary text-primary-foreground border-primary shadow-md scale-[1.02]"
+              ? "bg-primary text-primary-foreground border-primary shadow-md"
               : "border-border text-muted-foreground hover:border-primary hover:text-primary"
           )}
         >
@@ -276,15 +276,15 @@ function FeedbackBlock() {
           Like
           <span className={cn(
             "text-xs font-mono px-1.5 py-0.5 rounded",
-            voted === "like" ? "bg-black/20" : "bg-border"
+            voted === "like" ? "bg-black/20" : "bg-border/60"
           )}>{likes}</span>
         </button>
         <button
           onClick={() => vote("dislike")}
           className={cn(
-            "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md font-bold text-sm transition-all border",
+            "flex-1 flex items-center justify-center gap-2 py-2 rounded-md font-bold text-sm transition-all border",
             voted === "dislike"
-              ? "bg-muted text-foreground border-muted-foreground shadow-md scale-[1.02]"
+              ? "bg-muted text-foreground border-muted-foreground shadow-md"
               : "border-border text-muted-foreground hover:border-muted-foreground hover:text-foreground"
           )}
         >
@@ -292,7 +292,7 @@ function FeedbackBlock() {
           Dislike
           <span className={cn(
             "text-xs font-mono px-1.5 py-0.5 rounded",
-            voted === "dislike" ? "bg-black/20" : "bg-border"
+            voted === "dislike" ? "bg-black/20" : "bg-border/60"
           )}>{dislikes}</span>
         </button>
       </div>
@@ -476,8 +476,14 @@ export default function Home() {
             Meredian <span className="text-primary">3dx</span> Color Name Preview
           </span>
         </div>
-        <div className="flex items-center gap-2 border border-primary/60 rounded-md px-5 py-2 text-primary font-bold text-sm tracking-widest select-none" style={{ letterSpacing: "0.12em" }}>
-          ✦ Created by Dania ✦
+        <div className="relative">
+          <div className="flex items-center gap-2 border border-primary/60 rounded-md px-5 py-2 text-primary font-bold text-sm tracking-widest select-none" style={{ letterSpacing: "0.12em" }}>
+            ✦ Created by Dania ✦
+          </div>
+          {/* Feedback dropdown — anchored below the badge */}
+          <div className="absolute right-0 top-full mt-2 z-50">
+            <FeedbackBlock />
+          </div>
         </div>
       </header>
 
@@ -751,9 +757,6 @@ export default function Home() {
           </div>
 
           <CurrencyChecker />
-
-          {/* Feedback */}
-          <FeedbackBlock />
         </aside>
 
         {/* Canvas */}
