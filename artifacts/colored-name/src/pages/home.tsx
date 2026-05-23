@@ -65,11 +65,13 @@ export default function Home() {
   const [tier, setTier] = useState<1 | 2 | 3>(1);
   const [selectedColorId, setSelectedColorId] = useState("lightgreen");
   const [pricing, setPricing] = useState<"regular" | "discount" | "1plus1">("regular");
+  const [tier3Color, setTier3Color] = useState("#ff0000");
 
   const displayText = text || "Your Name";
   const allColors = [...TIER1_COLORS, ...TIER2_COLORS];
   const activeColor = allColors.find(c => c.id === selectedColorId) ?? TIER1_COLORS[0];
-  const shownHex = ("displayCode" in activeColor && activeColor.displayCode) ? activeColor.displayCode : activeColor.color;
+  const shownHex = tier === 3 ? tier3Color : (("displayCode" in activeColor && activeColor.displayCode) ? activeColor.displayCode : activeColor.color);
+  const activeDisplayColor = tier === 3 ? tier3Color : activeColor.color;
 
   const handleDownload = async () => {
     if (!displayRef.current) return;
@@ -306,6 +308,104 @@ export default function Home() {
                 )}
               </>
             )}
+            {tier === 3 && (
+              <>
+                {/* Color palette picker */}
+                <div className="space-y-3">
+                  <p className="text-xs text-muted-foreground">Pick any color from the palette</p>
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="color"
+                      value={tier3Color}
+                      onChange={e => setTier3Color(e.target.value)}
+                      className="w-16 h-16 rounded-lg cursor-pointer border-0 p-0.5 bg-transparent"
+                      style={{ accentColor: tier3Color }}
+                    />
+                    <div className="flex flex-col gap-1">
+                      <span className="text-xs font-mono uppercase font-bold" style={{ color: tier3Color }}>{tier3Color}</span>
+                      <span className="text-xs text-muted-foreground">Click to open palette</span>
+                    </div>
+                  </div>
+                  {/* Quick color presets */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {["#ff0000","#ff6600","#ffff00","#00cc00","#00ccff","#0055ff","#8800ff","#ff00aa","#ffffff","#888888","#000000","#ff69b4"].map(c => (
+                      <button
+                        key={c}
+                        onClick={() => setTier3Color(c)}
+                        title={c}
+                        className="w-6 h-6 rounded-full border-2 transition-all hover:scale-110"
+                        style={{
+                          backgroundColor: c,
+                          borderColor: tier3Color === c ? "white" : "transparent",
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Price display */}
+                <div className="flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-md border border-border bg-primary/5">
+                  {pricing === "regular" && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-base font-bold text-primary">44€</span>
+                      <span className="text-muted-foreground text-xs">/</span>
+                      <span className="text-base font-bold text-primary">51$</span>
+                    </div>
+                  )}
+                  {pricing === "discount" && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs line-through text-muted-foreground">44€ / 51$</span>
+                      <span className="text-base font-bold text-primary">35.20€</span>
+                      <span className="text-muted-foreground text-xs">/</span>
+                      <span className="text-base font-bold text-primary">40.80$</span>
+                      <span className="text-xs font-semibold text-green-400 ml-1">-20%</span>
+                    </div>
+                  )}
+                  {pricing === "1plus1" && (
+                    <div className="flex flex-col items-center gap-0.5">
+                      <div className="flex items-center gap-1">
+                        <span className="text-base font-bold text-primary">66€</span>
+                        <span className="text-muted-foreground text-xs">/</span>
+                        <span className="text-base font-bold text-primary">76.50$</span>
+                      </div>
+                      <span className="text-xs text-muted-foreground">1st full + 2nd at <span className="text-green-400 font-semibold">50% off</span></span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Pricing options */}
+                <div className="grid grid-cols-3 gap-1">
+                  {(["regular", "discount", "1plus1"] as const).map((opt) => {
+                    const labels = { regular: "Regular", discount: "Discount", "1plus1": "Special offer" };
+                    const activeClass = {
+                      regular: "bg-primary border-primary text-primary-foreground",
+                      discount: "bg-green-600 border-green-600 text-white",
+                      "1plus1": "bg-blue-600 border-blue-600 text-white",
+                    };
+                    return (
+                      <button
+                        key={opt}
+                        onClick={() => setPricing(opt)}
+                        className={cn(
+                          "py-2 text-xs font-semibold rounded-md border transition-colors",
+                          pricing === opt
+                            ? activeClass[opt]
+                            : "border-border text-muted-foreground hover:text-foreground"
+                        )}
+                      >
+                        {labels[opt]}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {pricing === "1plus1" && (
+                  <div className="rounded-md border border-blue-600/40 bg-blue-600/10 px-3 py-2.5 text-xs text-blue-200 leading-relaxed">
+                    🎁 Buy 2 colors — keep both for yourself <span className="text-white font-semibold">(+2 months in-game time)</span> or share with a friend <span className="text-white font-semibold">(1 month each)</span>!
+                  </div>
+                )}
+              </>
+            )}
           </div>
         </aside>
 
@@ -321,13 +421,13 @@ export default function Home() {
           >
             <h1
               className="leading-tight font-black break-all text-center"
-              style={{ fontSize: 96, fontFamily: "Inter, sans-serif", color: activeColor.color }}
+              style={{ fontSize: 96, fontFamily: "Inter, sans-serif", color: activeDisplayColor }}
             >
               {displayText}
             </h1>
             <p
               className="mt-3 text-xl font-mono tracking-widest text-center uppercase"
-              style={{ color: activeColor.color, opacity: 0.7 }}
+              style={{ color: activeDisplayColor, opacity: 0.7 }}
             >
               {shownHex}
             </p>
