@@ -243,6 +243,27 @@ function CurrencyChecker() {
   );
 }
 
+function MonthSelector({ months, setMonths }: { months: number; setMonths: (m: number) => void }) {
+  return (
+    <div className="grid grid-cols-3 gap-1">
+      {[1, 2, 3].map(m => (
+        <button
+          key={m}
+          onClick={() => setMonths(m)}
+          className={cn(
+            "py-2 text-xs font-semibold rounded-md border transition-colors text-center",
+            months === m
+              ? "bg-primary border-primary text-primary-foreground"
+              : "border-border text-muted-foreground hover:text-foreground"
+          )}
+        >
+          {m} {m === 1 ? "month" : "months"}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function PricingMarquee({ text }: { text: string }) {
   const repeated = `${text}  ·  ${text}  ·  `;
   return (
@@ -447,7 +468,9 @@ export default function Home() {
   const [tier, setTier] = useState<1 | 2 | 3>(1);
   const [selectedColorId, setSelectedColorId] = useState("lightgreen");
   const [pricing, setPricing] = useState<"regular" | "discount" | "1plus1">("regular");
+  const [months, setMonths] = useState(1);
   const [tier3Color, setTier3Color] = useState("#ff0000");
+  const fmt = (n: number) => { const r = Math.round(n * 100) / 100; return r % 1 === 0 ? String(r) : r.toFixed(2); };
 
   const displayText = text || "Your Name";
   const allColors = [...TIER1_COLORS, ...TIER2_COLORS];
@@ -549,31 +572,34 @@ export default function Home() {
                 <div className="mt-2 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-md border border-border bg-primary/5">
                   {pricing === "regular" && (
                     <div className="flex items-center gap-2">
-                      <span className="text-base font-bold text-primary">6€</span>
+                      <span className="text-base font-bold text-primary">{fmt(6 * months)}€</span>
                       <span className="text-muted-foreground text-xs">/</span>
-                      <span className="text-base font-bold text-primary">7$</span>
+                      <span className="text-base font-bold text-primary">{fmt(7 * months)}$</span>
                     </div>
                   )}
                   {pricing === "discount" && (
                     <div className="flex items-center gap-2">
-                      <span className="text-xs line-through text-muted-foreground">6€ / 7$</span>
-                      <span className="text-base font-bold text-primary">4.80€</span>
+                      <span className="text-xs line-through text-muted-foreground">{fmt(6 * months)}€ / {fmt(7 * months)}$</span>
+                      <span className="text-base font-bold text-primary">{fmt(4.80 * months)}€</span>
                       <span className="text-muted-foreground text-xs">/</span>
-                      <span className="text-base font-bold text-primary">5.60$</span>
+                      <span className="text-base font-bold text-primary">{fmt(5.60 * months)}$</span>
                       <span className="text-xs font-semibold text-green-400 ml-1">-20%</span>
                     </div>
                   )}
                   {pricing === "1plus1" && (
                     <div className="flex flex-col items-center gap-0.5">
                       <div className="flex items-center gap-1">
-                        <span className="text-base font-bold text-primary">9€</span>
+                        <span className="text-base font-bold text-primary">{fmt(9 * months)}€</span>
                         <span className="text-muted-foreground text-xs">/</span>
-                        <span className="text-base font-bold text-primary">10.50$</span>
+                        <span className="text-base font-bold text-primary">{fmt(10.50 * months)}$</span>
                       </div>
                       <span className="text-xs text-muted-foreground">1st full + 2nd at <span className="text-green-400 font-semibold">50% off</span></span>
                     </div>
                   )}
                 </div>
+
+                {/* Month selector */}
+                <MonthSelector months={months} setMonths={setMonths} />
 
                 {/* Pricing options */}
                 <div className="grid grid-cols-3 gap-1">
@@ -630,31 +656,34 @@ export default function Home() {
                 <div className="mt-2 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-md border border-border bg-primary/5">
                   {pricing === "regular" && (
                     <div className="flex items-center gap-2">
-                      <span className="text-base font-bold text-primary">11€</span>
+                      <span className="text-base font-bold text-primary">{fmt(11 * months)}€</span>
                       <span className="text-muted-foreground text-xs">/</span>
-                      <span className="text-base font-bold text-primary">13$</span>
+                      <span className="text-base font-bold text-primary">{fmt(13 * months)}$</span>
                     </div>
                   )}
                   {pricing === "discount" && (
                     <div className="flex items-center gap-2">
-                      <span className="text-xs line-through text-muted-foreground">11€ / 13$</span>
-                      <span className="text-base font-bold text-primary">8.80€</span>
+                      <span className="text-xs line-through text-muted-foreground">{fmt(11 * months)}€ / {fmt(13 * months)}$</span>
+                      <span className="text-base font-bold text-primary">{fmt(8.80 * months)}€</span>
                       <span className="text-muted-foreground text-xs">/</span>
-                      <span className="text-base font-bold text-primary">10.40$</span>
+                      <span className="text-base font-bold text-primary">{fmt(10.40 * months)}$</span>
                       <span className="text-xs font-semibold text-green-400 ml-1">-20%</span>
                     </div>
                   )}
                   {pricing === "1plus1" && (
                     <div className="flex flex-col items-center gap-0.5">
                       <div className="flex items-center gap-1">
-                        <span className="text-base font-bold text-primary">16.50€</span>
+                        <span className="text-base font-bold text-primary">{fmt(16.50 * months)}€</span>
                         <span className="text-muted-foreground text-xs">/</span>
-                        <span className="text-base font-bold text-primary">19.50$</span>
+                        <span className="text-base font-bold text-primary">{fmt(19.50 * months)}$</span>
                       </div>
                       <span className="text-xs text-muted-foreground">1st full + 2nd at <span className="text-green-400 font-semibold">50% off</span></span>
                     </div>
                   )}
                 </div>
+
+                {/* Month selector */}
+                <MonthSelector months={months} setMonths={setMonths} />
 
                 {/* Pricing options */}
                 <div className="grid grid-cols-3 gap-1">
@@ -702,31 +731,34 @@ export default function Home() {
                 <div className="flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-md border border-border bg-primary/5">
                   {pricing === "regular" && (
                     <div className="flex items-center gap-2">
-                      <span className="text-base font-bold text-primary">44€</span>
+                      <span className="text-base font-bold text-primary">{fmt(44 * months)}€</span>
                       <span className="text-muted-foreground text-xs">/</span>
-                      <span className="text-base font-bold text-primary">51$</span>
+                      <span className="text-base font-bold text-primary">{fmt(51 * months)}$</span>
                     </div>
                   )}
                   {pricing === "discount" && (
                     <div className="flex items-center gap-2">
-                      <span className="text-xs line-through text-muted-foreground">44€ / 51$</span>
-                      <span className="text-base font-bold text-primary">35.20€</span>
+                      <span className="text-xs line-through text-muted-foreground">{fmt(44 * months)}€ / {fmt(51 * months)}$</span>
+                      <span className="text-base font-bold text-primary">{fmt(35.20 * months)}€</span>
                       <span className="text-muted-foreground text-xs">/</span>
-                      <span className="text-base font-bold text-primary">40.80$</span>
+                      <span className="text-base font-bold text-primary">{fmt(40.80 * months)}$</span>
                       <span className="text-xs font-semibold text-green-400 ml-1">-20%</span>
                     </div>
                   )}
                   {pricing === "1plus1" && (
                     <div className="flex flex-col items-center gap-0.5">
                       <div className="flex items-center gap-1">
-                        <span className="text-base font-bold text-primary">66€</span>
+                        <span className="text-base font-bold text-primary">{fmt(66 * months)}€</span>
                         <span className="text-muted-foreground text-xs">/</span>
-                        <span className="text-base font-bold text-primary">76.50$</span>
+                        <span className="text-base font-bold text-primary">{fmt(76.50 * months)}$</span>
                       </div>
                       <span className="text-xs text-muted-foreground">1st full + 2nd at <span className="text-green-400 font-semibold">50% off</span></span>
                     </div>
                   )}
                 </div>
+
+                {/* Month selector */}
+                <MonthSelector months={months} setMonths={setMonths} />
 
                 {/* Pricing options */}
                 <div className="grid grid-cols-3 gap-1">
