@@ -243,6 +243,38 @@ function CurrencyChecker() {
   );
 }
 
+const PARTICLE_DATA = Array.from({ length: 30 }, (_, i) => ({
+  id: i,
+  left: `${(i * 31 + 7) % 100}%`,
+  size: 2 + (i % 3),
+  delay: (i * 0.35) % 9,
+  duration: 7 + (i % 5),
+  drift: `${((i % 7) - 3) * 18}px`,
+}));
+
+function CanvasParticles({ color }: { color: string }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {PARTICLE_DATA.map(p => (
+        <div
+          key={p.id}
+          className="absolute bottom-0 rounded-full"
+          style={{
+            left: p.left,
+            width: p.size,
+            height: p.size,
+            backgroundColor: color,
+            boxShadow: `0 0 ${p.size * 3}px ${color}`,
+            opacity: 0,
+            "--drift": p.drift,
+            animation: `particle-float ${p.duration}s ${p.delay}s infinite ease-in`,
+          } as React.CSSProperties}
+        />
+      ))}
+    </div>
+  );
+}
+
 function FeedbackBlock() {
   const [likes, setLikes] = useState(0);
   const [dislikes, setDislikes] = useState(0);
@@ -754,23 +786,64 @@ export default function Home() {
 
         {/* Canvas */}
         <main
-          className="flex-1 flex items-center justify-center"
-          style={{ backgroundColor: "hsl(0 0% 5%)" }}
+          className="flex-1 flex items-center justify-center relative overflow-hidden"
+          style={{ backgroundColor: "hsl(0 0% 4%)" }}
         >
+          {/* Dot grid */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)",
+              backgroundSize: "28px 28px",
+            }}
+          />
+
+          {/* Scanline texture */}
+          <div className="absolute inset-0 canvas-scanlines pointer-events-none opacity-40" />
+
+          {/* Floating particles */}
+          <CanvasParticles color={activeDisplayColor} />
+
+          {/* Vignette */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: "radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.75) 100%)" }}
+          />
+
+          {/* Color glow orb */}
+          <div
+            className="absolute pointer-events-none rounded-full"
+            style={{
+              width: 480,
+              height: 200,
+              background: activeDisplayColor,
+              filter: "blur(90px)",
+              animation: "glow-pulse 3s ease-in-out infinite",
+            }}
+          />
+
+          {/* Name display */}
           <div
             ref={displayRef}
             data-testid="display-name"
-            className="px-16 py-12 rounded-lg flex flex-col items-center justify-center"
+            className="relative z-10 px-16 py-12 rounded-lg flex flex-col items-center justify-center"
           >
             <h1
               className="leading-tight font-black break-all text-center"
-              style={{ fontSize: 96, fontFamily: "Inter, sans-serif", color: activeDisplayColor }}
+              style={{
+                fontSize: 96,
+                fontFamily: "Inter, sans-serif",
+                color: activeDisplayColor,
+                "--glow-color": activeDisplayColor,
+                textShadow: `0 0 30px ${activeDisplayColor}55, 0 0 60px ${activeDisplayColor}25`,
+                animation: "name-shimmer 3s ease-in-out infinite",
+              } as React.CSSProperties}
             >
               {displayText}
             </h1>
             <p
               className="mt-3 text-xl font-mono tracking-widest text-center uppercase"
-              style={{ color: activeDisplayColor, opacity: 0.7 }}
+              style={{ color: activeDisplayColor, opacity: 0.65, textShadow: `0 0 12px ${activeDisplayColor}44` }}
             >
               {shownHex}
             </p>

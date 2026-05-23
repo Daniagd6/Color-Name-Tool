@@ -128,6 +128,39 @@
   100% { background-position: 100% 100%; opacity: 1; }
 }
 
+@keyframes particle-float {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  10%  { opacity: 0.9; }
+  80%  { opacity: 0.5; }
+  100% { transform: translateY(-80vh) translateX(var(--drift)) scale(0.4); opacity: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.13; transform: scale(1); }
+  50%       { opacity: 0.22; transform: scale(1.08); }
+}
+
+@keyframes name-shimmer {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 0px transparent); }
+  50%       { filter: brightness(1.18) drop-shadow(0 0 24px var(--glow-color)); }
+}
+
+@keyframes scanlines {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 4px; }
+}
+
+.canvas-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0,0,0,0.08) 3px,
+    rgba(0,0,0,0.08) 4px
+  );
+  animation: scanlines 0.2s steps(1) infinite;
+}
+
 @keyframes holo-rotate {
   0%   { box-shadow: 0 0 8px 2px rgba(255,0,128,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }
   17%  { box-shadow: 0 0 8px 2px rgba(255,165,0,0.5), 0 0 2px 0 rgba(255,255,255,0.2) inset; }
