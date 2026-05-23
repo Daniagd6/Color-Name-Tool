@@ -571,8 +571,8 @@ export default function Home() {
                 </div>
                 {/* Price display — Tier 1 has a special 6-month bundle price */}
                 {(() => {
-                  const t1Eur = months === 6 ? 55 : 6 * months;
-                  const t1Usd = months === 6 ? 64 : 7 * months;
+                  const t1Eur = months === 6 ? 27 : 6 * months;
+                  const t1Usd = months === 6 ? 31.50 : 7 * months;
                   return (
                     <div className="mt-2 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-md border border-border bg-primary/5">
                       {pricing === "regular" && (
@@ -661,8 +661,8 @@ export default function Home() {
 
                 {/* Price display — Tier 2 has a special 6-month bundle price */}
                 {(() => {
-                  const t2Eur = months === 6 ? 55 : 11 * months;
-                  const t2Usd = months === 6 ? 65 : 13 * months;
+                  const t2Eur = months === 5 ? 55 : 11 * months;
+                  const t2Usd = months === 5 ? 65 : 13 * months;
                   return (
                     <div className="mt-2 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-md border border-border bg-primary/5">
                       {pricing === "regular" && (
@@ -696,7 +696,7 @@ export default function Home() {
                 })()}
 
                 {/* Month selector */}
-                <MonthSelector months={months} setMonths={setMonths} options={[1, 6]} />
+                <MonthSelector months={months} setMonths={setMonths} options={[1, 5]} />
 
                 {/* Pricing options */}
                 <div className="grid grid-cols-3 gap-1">
