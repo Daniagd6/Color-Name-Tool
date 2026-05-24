@@ -330,8 +330,8 @@ function BugReportModal({ open, onClose }: { open: boolean; onClose: () => void 
           Found something broken? Describe what happened and it'll be sent straight to the developer.
         </p>
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-semibold text-foreground">
-            Name <span className="text-muted-foreground font-normal">(optional)</span>
+          <label className="text-sm font-semibold text-primary">
+            Name <span className="font-normal" style={{ color: "#a08060" }}>(optional)</span>
           </label>
           <input
             value={name}
@@ -342,8 +342,8 @@ function BugReportModal({ open, onClose }: { open: boolean; onClose: () => void 
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-semibold text-foreground">
-            Bug Message <span className="text-red-400">*</span>
+          <label className="text-sm font-semibold text-primary">
+            Bug Message <span className="text-orange-400">*</span>
           </label>
           <textarea
             value={message}
