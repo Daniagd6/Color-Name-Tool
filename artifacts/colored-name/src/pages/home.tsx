@@ -753,8 +753,26 @@ export default function Home() {
               <>
                 {/* Circular color wheel */}
                 <ColorWheel color={tier3Color} onChange={setTier3Color} />
-                <div className="text-center">
-                  <span className="text-sm font-mono font-bold uppercase" style={{ color: tier3Color }}>{tier3Color}</span>
+                <div className="flex items-center gap-2 px-1">
+                  <div className="w-6 h-6 rounded border border-border shrink-0" style={{ backgroundColor: tier3Color }} />
+                  <input
+                    value={tier3Color}
+                    onChange={e => {
+                      const v = e.target.value.startsWith("#") ? e.target.value : "#" + e.target.value;
+                      if (/^#[0-9a-fA-F]{0,6}$/.test(v)) {
+                        setTier3Color(v);
+                      }
+                    }}
+                    onBlur={e => {
+                      if (!/^#[0-9a-fA-F]{6}$/.test(e.target.value)) {
+                        setTier3Color("#ff0000");
+                      }
+                    }}
+                    maxLength={7}
+                    placeholder="#rrggbb"
+                    className="flex-1 bg-input text-foreground font-mono text-sm font-bold uppercase px-2 py-1.5 rounded-md border border-border focus:outline-none focus:ring-1 focus:ring-ring"
+                    style={{ color: /^#[0-9a-fA-F]{6}$/.test(tier3Color) ? tier3Color : undefined }}
+                  />
                 </div>
 
                 {/* Price display — Tier 3 has a special 3-month bundle price */}
