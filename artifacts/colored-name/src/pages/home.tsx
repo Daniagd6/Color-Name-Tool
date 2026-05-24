@@ -622,8 +622,7 @@ export default function Home() {
             onClick={() => setBugOpen(true)}
             className="flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground hover:border-primary/60 transition-all bg-card"
           >
-            <Bug size={14} />
-            Report Bug
+            🐛 Report Bug
           </button>
           <FeedbackBlock />
         </div>
