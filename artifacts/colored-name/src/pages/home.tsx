@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { ThumbsUp, ThumbsDown } from "lucide-react";
+import { ThumbsUp, ThumbsDown, Bug, X, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { toPng } from "html-to-image";
 import { cn } from "@/lib/utils";
@@ -277,6 +277,94 @@ function PricingMarquee({ text }: { text: string }) {
   );
 }
 
+function BugReportModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = async () => {
+    if (!message.trim()) return;
+    setSending(true);
+    try {
+      const r = await fetch("/api/bug-report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+      if (r.ok) {
+        setSent(true);
+        setMessage("");
+        setTimeout(() => {
+          setSent(false);
+          onClose();
+        }, 1800);
+      }
+    } finally {
+      setSending(false);
+    }
+  };
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
+      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      <div className="w-full max-w-md rounded-xl border border-border bg-card shadow-2xl p-6 flex flex-col gap-4 mx-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Bug size={18} className="text-primary" />
+            <h2 className="text-base font-bold text-foreground">Report a Bug</h2>
+          </div>
+          <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors">
+            <X size={18} />
+          </button>
+        </div>
+        <p className="text-xs text-muted-foreground leading-relaxed">
+          Describe what went wrong and we'll send it straight to Discord.
+        </p>
+        <textarea
+          value={message}
+          onChange={e => setMessage(e.target.value)}
+          placeholder="e.g. The color wheel doesn't update the preview…"
+          rows={4}
+          disabled={sending || sent}
+          className="w-full rounded-md border border-border bg-input text-foreground text-sm px-3 py-2 resize-none focus:outline-none focus:ring-1 focus:ring-ring placeholder:text-muted-foreground"
+        />
+        <div className="flex justify-end gap-2">
+          <button
+            onClick={onClose}
+            disabled={sending || sent}
+            className="px-4 py-2 rounded-md text-sm text-muted-foreground hover:text-foreground border border-border transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={handleSubmit}
+            disabled={sending || sent || !message.trim()}
+            className={cn(
+              "px-4 py-2 rounded-md text-sm font-semibold flex items-center gap-2 transition-all",
+              sent
+                ? "bg-green-600 text-white"
+                : "bg-primary text-primary-foreground hover:opacity-90 disabled:opacity-40"
+            )}
+          >
+            {sent ? (
+              "✓ Sent!"
+            ) : (
+              <>
+                <Send size={14} />
+                {sending ? "Sending…" : "Send Report"}
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function FeedbackBlock() {
   const [likes, setLikes] = useState(0);
   const [dislikes, setDislikes] = useState(0);
@@ -483,6 +571,7 @@ export default function Home() {
   const { toast } = useToast();
   const displayRef = useRef<HTMLDivElement>(null);
   const [text, setText] = useState("Your Name");
+  const [bugOpen, setBugOpen] = useState(false);
   const [tier, setTier] = useState<1 | 2 | 3>(1);
   const [selectedColorId, setSelectedColorId] = useState("lightgreen");
   const [pricing, setPricing] = useState<"regular" | "discount" | "1plus1">("regular");
@@ -878,6 +967,18 @@ export default function Home() {
           </div>
         </main>
       </div>
+
+      {/* Floating bug report button */}
+      <button
+        onClick={() => setBugOpen(true)}
+        title="Report a bug"
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-card border border-border px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground hover:border-primary/60 shadow-lg transition-all"
+      >
+        <Bug size={14} />
+        Report a Bug
+      </button>
+
+      <BugReportModal open={bugOpen} onClose={() => setBugOpen(false)} />
     </div>
   );
 }
