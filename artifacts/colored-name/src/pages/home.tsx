@@ -17,7 +17,7 @@ const TIER2_COLORS = [
   { id: "yellow", label: "Yellow", color: "#ffff4f" },
   { id: "red",    label: "Red",    color: "#ff4d4d" },
   { id: "gray",   label: "Gray",   color: "#a3a375" },
-  { id: "brown",  label: "Brown",  color: "#8f8040" },
+  { id: "brown",  label: "Brown",  color: "#bf8040" },
   { id: "purple", label: "Purple", color: "#AD33ff" },
   { id: "pink",   label: "Pink",   color: "#a3006d", displayCode: "#E60099" },
 ];
