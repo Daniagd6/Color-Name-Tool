@@ -618,6 +618,13 @@ export default function Home() {
           <div className="flex items-center gap-2 border border-primary/60 rounded-md px-5 py-2 text-primary font-bold text-sm tracking-widest select-none" style={{ letterSpacing: "0.12em" }}>
             ✦ Created by Dania ✦
           </div>
+          <button
+            onClick={() => setBugOpen(true)}
+            className="flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground hover:border-primary/60 transition-all bg-card"
+          >
+            <Bug size={14} />
+            Report Bug
+          </button>
           <FeedbackBlock />
         </div>
       </header>
@@ -967,16 +974,6 @@ export default function Home() {
           </div>
         </main>
       </div>
-
-      {/* Floating bug report button */}
-      <button
-        onClick={() => setBugOpen(true)}
-        title="Report a bug"
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-card border border-border px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground hover:border-primary/60 shadow-lg transition-all"
-      >
-        <Bug size={14} />
-        Report a Bug
-      </button>
 
       <BugReportModal open={bugOpen} onClose={() => setBugOpen(false)} />
     </div>
