@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { ThumbsUp, ThumbsDown, Bug, X, Send } from "lucide-react";
+import { ThumbsUp, ThumbsDown, Bug, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { toPng } from "html-to-image";
 import { cn } from "@/lib/utils";
@@ -278,6 +278,7 @@ function PricingMarquee({ text }: { text: string }) {
 }
 
 function BugReportModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -286,13 +287,17 @@ function BugReportModal({ open, onClose }: { open: boolean; onClose: () => void 
     if (!message.trim()) return;
     setSending(true);
     try {
+      const body = name.trim()
+        ? `**From:** ${name.trim()}\n\n${message.trim()}`
+        : message.trim();
       const r = await fetch("/api/bug-report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message }),
+        body: JSON.stringify({ message: body }),
       });
       if (r.ok) {
         setSent(true);
+        setName("");
         setMessage("");
         setTimeout(() => {
           setSent(false);
@@ -314,29 +319,46 @@ function BugReportModal({ open, onClose }: { open: boolean; onClose: () => void 
       <div className="w-full max-w-md rounded-xl border border-border bg-card shadow-2xl p-6 flex flex-col gap-4 mx-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Bug size={18} className="text-primary" />
-            <h2 className="text-base font-bold text-foreground">Report a Bug</h2>
+            <span className="text-lg">🐛</span>
+            <h2 className="text-base font-bold tracking-wide uppercase text-foreground">Report a Bug</h2>
           </div>
           <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors">
             <X size={18} />
           </button>
         </div>
-        <p className="text-xs text-muted-foreground leading-relaxed">
-          Describe what went wrong and we'll send it straight to Discord.
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          Found something broken? Describe what happened and it'll be sent straight to the developer.
         </p>
-        <textarea
-          value={message}
-          onChange={e => setMessage(e.target.value)}
-          placeholder="e.g. The color wheel doesn't update the preview…"
-          rows={4}
-          disabled={sending || sent}
-          className="w-full rounded-md border border-border bg-input text-foreground text-sm px-3 py-2 resize-none focus:outline-none focus:ring-1 focus:ring-ring placeholder:text-muted-foreground"
-        />
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-col gap-1">
+          <label className="text-sm font-semibold text-foreground">
+            Name <span className="text-muted-foreground font-normal">(optional)</span>
+          </label>
+          <input
+            value={name}
+            onChange={e => setName(e.target.value)}
+            placeholder="Your name or username"
+            disabled={sending || sent}
+            className="w-full rounded-md border border-border bg-input text-foreground text-sm px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ring placeholder:text-muted-foreground"
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <label className="text-sm font-semibold text-foreground">
+            Bug Message <span className="text-red-400">*</span>
+          </label>
+          <textarea
+            value={message}
+            onChange={e => setMessage(e.target.value)}
+            placeholder="Describe the bug — what you did, what you expected, what happened..."
+            rows={5}
+            disabled={sending || sent}
+            className="w-full rounded-md border border-border bg-input text-foreground text-sm px-3 py-2 resize-none focus:outline-none focus:ring-1 focus:ring-ring placeholder:text-muted-foreground"
+          />
+        </div>
+        <div className="flex justify-end gap-2 pt-1">
           <button
             onClick={onClose}
             disabled={sending || sent}
-            className="px-4 py-2 rounded-md text-sm text-muted-foreground hover:text-foreground border border-border transition-colors"
+            className="px-4 py-2 rounded-md text-sm font-semibold text-muted-foreground hover:text-foreground border border-border transition-colors"
           >
             Cancel
           </button>
@@ -344,20 +366,13 @@ function BugReportModal({ open, onClose }: { open: boolean; onClose: () => void 
             onClick={handleSubmit}
             disabled={sending || sent || !message.trim()}
             className={cn(
-              "px-4 py-2 rounded-md text-sm font-semibold flex items-center gap-2 transition-all",
+              "px-4 py-2 rounded-md text-sm font-semibold transition-all",
               sent
                 ? "bg-green-600 text-white"
                 : "bg-primary text-primary-foreground hover:opacity-90 disabled:opacity-40"
             )}
           >
-            {sent ? (
-              "✓ Sent!"
-            ) : (
-              <>
-                <Send size={14} />
-                {sending ? "Sending…" : "Send Report"}
-              </>
-            )}
+            {sent ? "✓ Sent!" : sending ? "Sending…" : "Send Report"}
           </button>
         </div>
       </div>
