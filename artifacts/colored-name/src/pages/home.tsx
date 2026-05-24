@@ -5,7 +5,7 @@ import { toPng } from "html-to-image";
 import { cn } from "@/lib/utils";
 
 const TIER1_COLORS = [
-  { id: "lightgreen",  label: "Light Green",  color: "#9fff99" },
+  { id: "lightgreen",  label: "Light Green",  color: "#99ff99" },
   { id: "lightorange", label: "Light Orange", color: "#FF9966" },
   { id: "lightpink",   label: "Light Pink",   color: "#ffb3ff" },
   { id: "lightblue",   label: "Light Blue",   color: "#99ccff" },
